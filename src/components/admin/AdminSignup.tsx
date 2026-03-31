@@ -46,7 +46,7 @@ export default function AdminSignup() {
 
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/admin/register", {
+      const res = await axios.post("https://backspace-backend-1.onrender.com/api/admin/register", {
         email,
         password,
         secretKey,
@@ -107,7 +107,7 @@ export default function AdminSignup() {
         className="relative z-10 w-full max-w-xs bg-white/10 backdrop-blur-md border border-white/20 rounded-xl shadow-xl p-6"
       >
         <div className="text-center mb-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-full mb-3 shadow-md">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-[#f77423] to-[#f66a13] rounded-full mb-3 shadow-md">
             <Lock className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-xl font-bold text-white mb-1">Admin Sign Up</h2>
@@ -127,7 +127,7 @@ export default function AdminSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-8 pr-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-red-500 focus:border-transparent text-xs"
+                className="w-full pl-8 pr-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-[#f66a13] focus:border-transparent text-xs"
                 placeholder="admin@backspace.co.in"
               />
             </div>
@@ -143,7 +143,7 @@ export default function AdminSignup() {
               value={secretKey}
               onChange={(e) => setSecretKey(e.target.value)}
               required
-              className="w-full px-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-red-500 text-xs"
+              className="w-full px-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-[#f66a13] text-xs"
               placeholder="Enter admin key"
             />
           </div>
@@ -158,7 +158,7 @@ export default function AdminSignup() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-red-500 text-xs"
+              className="w-full px-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-[#f66a13] text-xs"
               placeholder="••••••••"
             />
           </div>
@@ -178,21 +178,21 @@ export default function AdminSignup() {
             />
           </div>
 
-          {error && <p className="text-red-400 text-xs">{error}</p>}
+          {error && <p className="text-[#F66A13] text-xs">{error}</p>}
           {message && <p className="text-green-400 text-xs">{message}</p>}
 
           <motion.button
             type="submit"
             disabled={loading}
             whileHover={{ scale: 1.05 }}
-            className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold py-1.5 rounded-md transition-all duration-300 text-xs shadow-md hover:shadow-red-500/20 disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-[#f77423] to-[#F66A13] hover:from-[#F66A13] hover:to-[#EC6009] text-white font-semibold py-1.5 rounded-md transition-all duration-300 text-xs shadow-md hover:shadow-red-500/20 disabled:opacity-50"
           >
             {loading ? "Creating..." : "Sign Up"}
           </motion.button>
 
           <p className="text-center text-[10px] text-gray-400 mt-2">
             Already an admin?{" "}
-            <Link to="/admin" className="text-red-400 hover:text-red-500 font-medium">
+            <Link to="/admin" className="text-[#F8833A] hover:text-[#F66A13] font-medium">
               Sign In
             </Link>
           </p>

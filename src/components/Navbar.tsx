@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, UserCog, CalendarDays } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "../assets/white-logo-bg.png";
+import logo from "../assets/logo-bg.png";
 import { useNavigate, useLocation } from "react-router-dom";
 
 export default function Navbar() {
@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-black/95 backdrop-blur-md shadow-lg" : "bg-black/90"
+        isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg" : "bg-white/90"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,8 +55,8 @@ export default function Navbar() {
                 onClick={() => navigate(link.path)}
                 className={`font-medium transition-colors ${
                   location.pathname === link.path
-                    ? "text-red-500"
-                    : "text-white hover:text-red-500"
+                    ? "text-[#f77423]"
+                    : "text-black hover:text-[#f77423]"
                 }`}
               >
                 {link.label}
@@ -66,7 +66,7 @@ export default function Navbar() {
             {/* ✅ Admin Icon */}
             <button
               onClick={() => navigate("/admin")}
-              className="p-2 rounded-full hover:bg-red-600/20 text-white transition-colors"
+              className="p-2 rounded-full hover:bg-red-600/20 text-black transition-colors"
               title="Admin Panel"
             >
               <UserCog className="w-6 h-6" />
@@ -84,7 +84,7 @@ export default function Navbar() {
                 ],
               }}
               transition={{ repeat: Infinity, duration: 2 }}
-              className="ml-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold px-5 py-2 flex items-center gap-2 rounded-md shadow-md transition-all duration-300"
+              className="ml-3 bg-gradient-to-r from-[#f77423] to-[#F66A13] hover:from-[#F66A13] hover:to-[#EC6009] text-white font-semibold px-5 py-2 flex items-center gap-2 rounded-md shadow-md transition-all duration-300"
             >
               <CalendarDays className="w-5 h-5" />
               Book Now
@@ -94,7 +94,7 @@ export default function Navbar() {
           {/* ✅ Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-white transition-colors"
+            className="md:hidden p-2 text-black transition-colors"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -120,8 +120,8 @@ export default function Navbar() {
                   }}
                   className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${
                     location.pathname === link.path
-                      ? "text-red-500 bg-red-600/10"
-                      : "hover:text-red-500 hover:bg-red-600/10"
+                      ? "text-[#f77423] bg-red-600/10"
+                      : "hover:text-[#f77423] hover:bg-red-600/10"
                   }`}
                 >
                   {link.label}
@@ -135,7 +135,7 @@ export default function Navbar() {
                     navigate("/admin");
                     setIsOpen(false);
                   }}
-                  className="flex items-center gap-2 text-white hover:text-red-500 transition-colors"
+                  className="flex items-center gap-2 text-white hover:text-[#f77423] transition-colors"
                 >
                   <UserCog className="w-5 h-5" />
                   <span>Admin</span>
@@ -155,7 +155,7 @@ export default function Navbar() {
                     ],
                   }}
                   transition={{ repeat: Infinity, duration: 2 }}
-                  className="flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 text-white px-4 py-2 rounded-md font-medium hover:from-red-700 hover:to-red-800 transition-all duration-300"
+                  className="flex items-center gap-2 bg-gradient-to-r from-[#f77423] to-[#F66A13] text-white px-4 py-2 rounded-md font-medium hover:from-[#F66A13] hover:to-[#EC6009] transition-all duration-300"
                 >
                   <CalendarDays className="w-4 h-4" />
                   Book

@@ -1,125 +1,131 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-// ✅ Import local images
-import img1 from "../assets/hero1.webp";
-import img2 from "../assets/hero2.webp";
-import img3 from "../assets/hero3.jpg";
-import img4 from "../assets/hero4.jpg";
+import img1 from "../assets/img2.jpg";
+import img2 from "../assets/img22.webp";
+import img3 from "../assets/img8.jpg";
+import img4 from "../assets/img7.jpg";
+import backspaceIcon from "../assets/images.png";
+import img from "../assets/heropage.jpeg";
+import sound from "../assets/analog-appliance-button-15-186961.mp3";
 
 export default function Hero() {
   const images = [img1, img2, img3, img4];
   const [currentIndex, setCurrentIndex] = useState(0);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef(null);
+  const audioRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    startAutoSlide();
-    return () => stopAutoSlide();
-  }, [currentIndex]);
-
-  const startAutoSlide = () => {
-    stopAutoSlide();
+    audioRef.current = new Audio(sound);
     timeoutRef.current = setTimeout(
       () => setCurrentIndex((prev) => (prev + 1) % images.length),
       4000
     );
-  };
+    return () => clearTimeout(timeoutRef.current);
+  }, [currentIndex]);
 
-  const stopAutoSlide = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  const handleKeyPress = () => {
+    audioRef.current?.play();
+    navigate("/contact");
   };
 
   return (
-    <section className="bg-[#f6f9fc] py-20 md:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center md:justify-between gap-16">
+    <section className="relative min-h-[80vh] md:min-h-[90vh] py-24 md:py-32 overflow-hidden">
+      
+      <img
+        src={img}
+        alt="Hero"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+
+      <div className="absolute inset-0 bg-black/40"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
         
-        {/* ✅ LEFT TEXT SECTION */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="w-full md:w-1/2 text-center md:text-left"
+          transition={{ duration: 0.9 }}
+          className="w-full md:w-1/2 text-center md:text-left text-white"
         >
-          <p className="text-gray-600 text-lg mb-4">
-            Collaborate, Connect and Create.
+          <p className="text-white/90 text-base sm:text-lg mb-4 tracking-wide">
+            Connect, Collaborate and Create.
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
-            Flexible space to fit
-            <br className="hidden md:block" />
-            what, when, and how <br className="hidden md:block" />
-            you want to <span className="text-red-600">work.</span>
+
+          <h1 className="
+            text-3xl
+            sm:text-4xl
+            md:text-6xl
+            lg:text-7xl
+            font-extrabold
+            leading-tight
+          ">
+            Work better
+            <br />
+            Think bigger
           </h1>
-          <p className="text-gray-600 text-base sm:text-lg mb-8">
-            Discover how{" "}
-            <span className="font-semibold text-gray-900">Backspace</span> helps
-            you complete your most impactful and inspired work in our
-            ultra-cool coworking spaces.
-          </p>
 
-          {/* ✅ Search Box */}
-          <div className="bg-white rounded-xl shadow-lg p-2 flex items-center max-w-lg mx-auto md:mx-0">
-            <input
-              type="text"
-              placeholder="Search nearby location..."
-              className="flex-1 px-4 py-3 text-gray-700 outline-none rounded-xl text-sm sm:text-base"
-            />
-            <button className="bg-red-600 hover:bg-red-700 text-white p-3 rounded-lg transition-all">
-              <Search className="w-5 h-5" />
-            </button>
-          </div>
-        </motion.div>
+          <div className="
+            mt-6
+            flex flex-wrap
+            items-center
+            justify-center md:justify-start
+            gap-3
+            text-2xl sm:text-3xl md:text-5xl
+            font-extrabold
+          ">
+            <span className="text-[#F66A13]">Choose</span>
 
-        {/* ✅ RIGHT IMAGE SLIDER */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="w-full md:w-1/2 relative flex flex-col items-center"
-        >
-          {/* ✅ Slider Container */}
-          <div
-            className="relative overflow-hidden rounded-xl shadow-2xl w-full max-w-md sm:max-w-lg"
-            onMouseEnter={stopAutoSlide}
-            onMouseLeave={startAutoSlide}
-          >
-            <motion.div
-              className="flex transition-transform duration-700 ease-in-out gap-6"
-              style={{
-                transform: `translateX(-${currentIndex * (100 + 6)}%)`,
+            <motion.button
+              onClick={handleKeyPress}
+              whileHover={{ scale: 1.05 }}
+              animate={{
+                boxShadow: [
+                  "0 0 0px rgba(247,116,35,0)",
+                  "0 0 14px rgba(247,116,35,0.8)",
+                  "0 0 0px rgba(247,116,35,0)",
+                ],
               }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="
+                bg-white text-black
+                px-5 py-3
+                sm:px-6 sm:py-4
+                flex items-center gap-3
+                rounded-md
+                shadow-lg
+                border border-black
+              "
             >
-              {images.map((img, index) => (
-                <div
-                  key={index}
-                  className="w-[90%] flex-shrink-0 overflow-hidden rounded-xl mx-auto"
-                >
-                  <img
-                    src={img}
-                    alt={`Slide ${index + 1}`}
-                    className="w-full h-[250px] sm:h-[350px] md:h-[480px] object-cover rounded-xl"
-                  />
-                </div>
-              ))}
-            </motion.div>
+              <span className="text-sm sm:text-base">backspace</span>
+              <img
+                src={backspaceIcon}
+                alt="Backspace"
+                className="w-5 h-5 sm:w-6 sm:h-6"
+              />
+            </motion.button>
           </div>
 
-          {/* ✅ Line-style Indicators (Always below image) */}
-          <div className="mt-6 flex justify-center gap-2 w-full">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  currentIndex === idx
-                    ? "bg-red-600 w-10"
-                    : "bg-gray-300 w-4 hover:bg-red-400"
-                }`}
-              />
-            ))}
-          </div>
+          <p className="
+            text-white/90
+            text-sm sm:text-base md:text-lg
+            mt-6 md:mt-8
+            max-w-xl
+            mx-auto md:mx-0
+            leading-relaxed
+          ">
+            Discover how <span className="font-semibold text-white">Backspace</span> helps
+            you complete your most impactful and inspired work
+            in our thoughtfully designed coworking spaces.
+          </p>
         </motion.div>
+
+        <div className="w-full md:w-1/2 hidden md:block" />
       </div>
+
+
     </section>
   );
 }

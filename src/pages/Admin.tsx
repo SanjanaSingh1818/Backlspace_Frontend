@@ -7,7 +7,7 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/admin/me", {
+    fetch("https://backspace-backend-1.onrender.com/api/admin/me", {
       credentials: "include",
     })
       .then((res) => res.json())
@@ -19,7 +19,7 @@ export default function Admin() {
   const handleLoginSuccess = () => setIsAuthenticated(true);
 
   const handleLogout = async () => {
-    await fetch("http://localhost:5000/api/admin/logout", {
+    await fetch("https://backspace-backend-1.onrender.com/api/admin/logout", {
       method: "POST",
       credentials: "include",
     });

@@ -1,157 +1,151 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
-
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  company?: string;
-  content: string;
-  rating: number;
-}
+import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
 
 export default function Testimonials() {
-  const testimonialsData: Testimonial[] = [
+  const testimonials = [
     {
-      id: 1,
-      name: 'Amit Sharma',
-      role: 'Freelance Designer',
-      company: 'Creative Hub',
+      name: "Mehwish",
+      role: "Product Manager",
       content:
-        'Backspace has completely transformed the way I work. The environment is inspiring, and the community is amazing!',
-      rating: 5,
+        "Compliment interested discretion estimating on stimulated apartments oh.",
     },
     {
-      id: 2,
-      name: 'Priya Verma',
-      role: 'Marketing Executive',
-      company: 'TechNova',
+      name: "Elizabeth Jeff",
+      role: "UI Designer",
       content:
-        'The workspace is beautiful and well-equipped. It’s the perfect spot for productivity and networking!',
-      rating: 4,
+        "Dear so sing when in find read of call. As distrusts behaviour abilities defective is.",
     },
     {
-      id: 3,
-      name: 'Rohan Patel',
-      role: 'Software Engineer',
-      company: 'CodeCraft',
+      name: "Emily Thomas",
+      role: "Marketing Lead",
       content:
-        'Great amenities, great vibes, and great people. Couldn’t ask for a better coworking space.',
-      rating: 5,
+        "Never at water me might. On formed merits hunted unable merely by mr whence or.",
     },
   ];
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonialsData.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonialsData.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonialsData.length) % testimonialsData.length);
-  };
-
-  const currentTestimonial = testimonialsData[currentIndex];
-
   return (
-    <section id="testimonials" className="py-24 bg-gradient-to-br from-gray-900 to-gray-800 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-red-600 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-red-600 rounded-full blur-3xl"></div>
-      </div>
+    <section
+      id="testimonials"
+      className="py-24 bg-[#0f0f0f] relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* LEFT CONTENT */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            What Our <span className="text-red-600">Members Say</span>
+            What Our <br /> Members Say
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Join hundreds of satisfied professionals and teams who call Backspace home
+
+          <p className="text-gray-400 max-w-md mb-6">
+            Hear directly from professionals who use Backspace every day for
+            focused work, collaboration, and growth.
           </p>
+
+         <a
+  href="https://www.google.com/search?q=BackSpace+Coworking+Space+Reviews"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-block bg-[#f77728] text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 transition"
+>
+  View More
+</a>
+
         </motion.div>
 
+        {/* RIGHT STACKED CARDS */}
         <div className="relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.5 }}
-              className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl"
-            >
-              <Quote className="w-16 h-16 text-red-400 mb-6" />
+          <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-[#f77728] text-2xl">
+            ✨
+          </div>
 
-              <div className="flex mb-4">
-                {[...Array(currentTestimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                ))}
-              </div>
-
-              <p className="text-white text-lg md:text-xl leading-relaxed mb-8 italic">
-                "{currentTestimonial.content}"
+          {/* Card 1 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="bg-[#111] rounded-xl p-6 shadow-lg max-w-md border border-gray-800"
+          >
+            <div className="flex items-start gap-3">
+              <Quote className="text-[#f77728] w-5 h-5" />
+              <p className="text-sm text-gray-300">
+                {testimonials[0].content}
               </p>
-
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-gradient-to-br from-black/80 to-red-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
-                  {currentTestimonial.name.charAt(0)}
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-lg">{currentTestimonial.name}</h4>
-                  <p className="text-gray-300">
-                    {currentTestimonial.role}
-                    {currentTestimonial.company && ` at ${currentTestimonial.company}`}
-                  </p>
-                </div>
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
+                M
               </div>
-            </motion.div>
-          </AnimatePresence>
+              <div>
+                <h4 className="font-semibold text-sm text-white">
+                  {testimonials[0].name}
+                </h4>
+                <p className="text-xs text-gray-400">
+                  {testimonials[0].role}
+                </p>
+              </div>
+            </div>
+          </motion.div>
 
-          {/* Navigation Buttons */}
-          <button
-            onClick={prevTestimonial}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all duration-300 border border-white/20"
+          {/* Card 2 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#1a1a1a] rounded-xl p-6 shadow-xl max-w-md ml-12 -mt-6 relative z-10 border border-[#f77728]"
           >
-            <ChevronLeft className="w-6 h-6 text-white" />
-          </button>
+            <div className="flex items-start gap-3">
+              <Quote className="text-[#f77728] w-5 h-5" />
+              <p className="text-sm text-gray-300">
+                {testimonials[1].content}
+              </p>
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
+                E
+              </div>
+              <div>
+                <h4 className="font-semibold text-sm text-white">
+                  {testimonials[1].name}
+                </h4>
+                <p className="text-xs text-gray-400">
+                  {testimonials[1].role}
+                </p>
+              </div>
+            </div>
+          </motion.div>
 
-          <button
-            onClick={nextTestimonial}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-all duration-300 border border-white/20"
+          {/* Card 3 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="bg-[#111] rounded-xl p-6 shadow-lg max-w-md ml-6 -mt-6 border border-gray-800"
           >
-            <ChevronRight className="w-6 h-6 text-white" />
-          </button>
-        </div>
-
-        {/* Dots */}
-        <div className="flex justify-center gap-2 mt-8">
-          {testimonialsData.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? 'bg-red-400 w-8'
-                  : 'bg-white/30 hover:bg-white/50'
-              }`}
-            />
-          ))}
+            <div className="flex items-start gap-3">
+              <Quote className="text-[#f77728] w-5 h-5" />
+              <p className="text-sm text-gray-300">
+                {testimonials[2].content}
+              </p>
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
+                E
+              </div>
+              <div>
+                <h4 className="font-semibold text-sm text-white">
+                  {testimonials[2].name}
+                </h4>
+                <p className="text-xs text-gray-400">
+                  {testimonials[2].role}
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

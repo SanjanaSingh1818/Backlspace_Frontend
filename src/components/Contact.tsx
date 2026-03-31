@@ -22,7 +22,7 @@ export default function Contact() {
     setSuccess(false);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/contact', formData);
+      const res = await axios.post('https://backspace-backend-1.onrender.com/api/contact', formData);
       if (res.status === 201 || res.status === 200) {
         setSuccess(true);
         setFormData({
@@ -62,9 +62,9 @@ export default function Contact() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Get in <span className="text-red-600">Touch</span>
+            Get in <span className="text-[#F66A13]">Touch</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"></div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
           </p>
@@ -82,46 +82,69 @@ export default function Contact() {
 
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-red-600 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Visit Us</h4>
-                  <p className="text-gray-600">
-                    B.K. Tower, H-65,<br /> Sector-63, Noida, <br /> Uttar Pradesh 201301
-                  </p>
+                 <p className="text-gray-600">
+  <a
+    href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hover:text-[#F66A13] transition-colors"
+  >
+    B.K. Tower, H-65,<br />
+    Sector-63, Noida,<br />
+    Uttar Pradesh 201301
+  </a>
+</p>
+
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-red-600 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Call Us</h4>
                   <p className="text-gray-600">
-                    +91 9999385375<br />
-                    Mon-Sat: 9:00 AM - 7:00 PM
-                  </p>
+  <a
+    href="tel:+919999385375"
+    className="hover:text-[#F66A13] transition-colors"
+  >
+    +91 99993 85375
+  </a>
+  <br />
+  Mon–Sat: 9:00 AM – 7:00 PM
+</p>
+
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-red-600 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Email Us</h4>
                   <p className="text-gray-600">
-                    info@backspace.co.in
-                  </p>
+  <a
+    href="mailto:info@backspacecoworking.com"
+    className="hover:text-[#F66A13] transition-colors"
+  >
+    info@backspacecoworking.com
+  </a>
+</p>
+
                 </div>
               </div>
             </div>
 
             <div className="mt-8 rounded-xl overflow-hidden shadow-lg h-64">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.0!2d72.8777!3d19.0760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzMzLjYiTiA3MsKwNTInMzkuNyJF!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0854893716437!2d77.3767409!3d28.627199800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce500543dc0d7%3A0x65c5a597a07b8793!2sBackspace%2C%20B.K.%20Tower!5e0!3m2!1sen!2sin!4v1768819704071!5m2!1sen!2sin"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -147,7 +170,7 @@ export default function Contact() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
                   placeholder="John Doe"
                 />
               </div>
@@ -160,7 +183,7 @@ export default function Contact() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
                   placeholder="john@example.com"
                 />
               </div>
@@ -173,7 +196,7 @@ export default function Contact() {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -184,7 +207,7 @@ export default function Contact() {
                   name="service_interest"
                   value={formData.service_interest}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
                 >
                   <option value="">Select a service</option>
                   <option value="managed_office">Managed Office</option>
@@ -195,7 +218,7 @@ export default function Contact() {
                   <option value="conference_room">Conference Room</option>
                   <option value="flexi_office">Flexi Office</option>
                   <option value="day_pass">Day Pass</option>
-                  <option value="virtual_office">Virtual Office</option>
+                  
                 </select>
               </div>
 
@@ -207,7 +230,7 @@ export default function Contact() {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent resize-none"
                   placeholder="Tell us about your requirements..."
                 ></textarea>
               </div>
@@ -219,7 +242,7 @@ export default function Contact() {
               )}
 
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                <div className="bg-red-50 border border-red-200 text-[#F66A13] px-4 py-3 rounded-lg">
                   {error}
                 </div>
               )}
@@ -227,7 +250,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-black/80 to-red-600 hover:from-black/90 hover:to-red-700 text-white font-bold py-4 px-8 rounded-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
+                className="w-full bg-gradient-to-r from-black/80 to-[#F66A13] hover:from-black/90 hover:to-[#F66A13] text-white font-bold py-4 px-8 rounded-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-300 disabled:opacity-50"
               >
                 {loading ? 'Sending...' : 'Send Message'}
                 <Send className="w-5 h-5" />

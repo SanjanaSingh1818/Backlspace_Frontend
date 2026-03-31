@@ -34,7 +34,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
 
   const fetchWorkspaces = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/workspaces");
+      const response = await axios.get("https://backspace-backend-1.onrender.com/api/workspaces");
       const data = Array.isArray(response.data)
         ? response.data
         : response.data.workspaces || [];
@@ -124,13 +124,13 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Workspace <span className="text-red-600">Solutions</span>
+            Workspace <span className="text-[#F66A13]">Solutions</span>
           </h2>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="origin-center w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"
+            className="origin-center w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"
           ></motion.div>
           <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Flexible workspace solutions designed to meet every need – from individuals
@@ -199,7 +199,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
             onClick={() =>
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
             }
-            className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 text-[#F66A13] hover:text-[#F66A13] font-semibold transition-colors"
           >
             Talk to our team
             <svg

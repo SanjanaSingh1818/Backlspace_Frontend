@@ -26,7 +26,7 @@ export default function WorkspacesPage() {
 
   const fetchWorkspaces = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/workspaces");
+      const res = await axios.get("https://backspace-backend-1.onrender.com/api/workspaces");
       const data = Array.isArray(res.data) ? res.data : res.data.workspaces || [];
       setWorkspaces(data);
       setFiltered(data);
@@ -86,9 +86,9 @@ export default function WorkspacesPage() {
           className="text-center mb-16"
         >
           <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-4">
-            Discover Our <span className="text-red-600">Workspaces</span>
+            Discover Our <span className="text-[#F66A13]">Workspaces</span>
           </h1>
-          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"></div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Explore flexible and inspiring coworking environments designed for productivity, collaboration, and comfort.
           </p>
@@ -109,7 +109,7 @@ export default function WorkspacesPage() {
               placeholder="Search workspace or location..."
               className="flex-1 px-4 py-3 text-gray-700 outline-none rounded-xl"
             />
-            <button className="bg-red-600 hover:bg-red-700 text-white p-3 rounded-lg transition-all">
+            <button className="bg-[#F66A13] hover:bg-[#F66A13] text-white p-3 rounded-lg transition-all">
               <Search className="w-5 h-5" />
             </button>
           </div>
@@ -148,7 +148,7 @@ export default function WorkspacesPage() {
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-20 bg-gradient-to-r from-black/80 to-red-600 rounded-2xl p-10 md:p-14 text-center text-white shadow-2xl"
+          className="mt-20 bg-gradient-to-r from-black/80 to-[#F66A13] rounded-2xl p-10 md:p-14 text-center text-white shadow-2xl"
         >
           <h3 className="text-3xl md:text-4xl font-bold mb-4">
             Need help choosing the right workspace?
@@ -160,7 +160,7 @@ export default function WorkspacesPage() {
             onClick={() =>
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
             }
-            className="bg-white text-red-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+            className="bg-white text-[#F66A13] hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
           >
             Contact Us
           </button>

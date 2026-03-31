@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -7,30 +7,44 @@ import { Upload, X } from "lucide-react";
 export default function EditWorkspace() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    image_url: "",
     price: "",
     discount: "",
-    location: "",
+    pricing_type: "per_day",
     cta_text: "Book Now",
     cta_url: "#",
+    image_url: "",
   });
 
+  const [image, setImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  // ✅ Fetch existing workspace data
+  // Fetch workspace
   useEffect(() => {
     const fetchWorkspace = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/workspaces/${id}`);
-        setFormData(res.data);
+        const res = await axios.get(
+          `https://backspace-backend-1.onrender.com/api/workspaces/${id}`
+        );
+
+        setFormData({
+          title: res.data.title,
+          description: res.data.description,
+          price: res.data.price,
+          discount: res.data.discount,
+          pricing_type: res.data.pricing_type,
+          cta_text: res.data.cta_text,
+          cta_url: res.data.cta_url,
+          image_url: res.data.image_url,
+        });
       } catch (error) {
-        console.error("❌ Error fetching workspace:", error);
         setMessage("Failed to load workspace details.");
       } finally {
         setLoading(false);
@@ -40,221 +54,199 @@ export default function EditWorkspace() {
     fetchWorkspace();
   }, [id]);
 
-  // ✅ Handle form changes
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // Handle input change
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // ✅ Handle workspace update (PUT request)
+  // Trigger file input
+  const handleReplaceClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  // Handle image select
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setImage(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
+  // Submit update
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setMessage("");
 
     try {
+      const data = new FormData();
+      data.append("title", formData.title);
+      data.append("description", formData.description);
+      data.append("price", formData.price);
+      data.append("discount", formData.discount || "0");
+      data.append("pricing_type", formData.pricing_type);
+      data.append("cta_text", formData.cta_text);
+      data.append("cta_url", formData.cta_url);
+
+      if (image) {
+        data.append("image", image); // ✅ replace
+      }
+
       const res = await axios.put(
-        `http://localhost:5000/api/workspaces/${id}`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            // Uncomment if route is protected:
-            // Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
-          },
-        }
+        `https://backspace-backend-1.onrender.com/api/workspaces/${id}`,
+        data,
+        { headers: { "Content-Type": "multipart/form-data" } }
       );
 
       if (res.status === 200) {
         setMessage("✅ Workspace updated successfully!");
-        setTimeout(() => navigate("/admin"), 1500);
+        setTimeout(() => navigate(-1), 1500);
       }
     } catch (error: any) {
-      console.error("❌ Error updating workspace:", error);
-      setMessage("Failed to update workspace. Please try again.");
+      setMessage("Failed to update workspace.");
     } finally {
       setSaving(false);
     }
   };
 
-  // ✅ Handle cancel / close
-  const handleCancel = () => {
-    navigate("/admin");
-  };
-
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-50">
-        <p className="text-lg text-gray-600 animate-pulse">
-          Loading workspace details...
-        </p>
+      <div className="flex items-center justify-center min-h-screen">
+        Loading workspace details...
       </div>
     );
   }
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-16 relative">
+    <section className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
         className="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl p-8 relative"
       >
-        {/* ❌ Close Button */}
+        {/* Close */}
         <button
-          onClick={handleCancel}
-          className="absolute top-4 right-4 text-gray-500 hover:text-red-600 transition-colors"
-        >
-          <X className="w-6 h-6" />
-        </button>
+  onClick={() => navigate(-1)}
+  className="absolute top-4 right-4 text-gray-500 hover:text-[#F66A13]"
+>
+  <X />
+</button>
 
-        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
-          Edit <span className="text-red-600">Workspace</span>
+
+        <h2 className="text-3xl font-bold text-center mb-6">
+          Edit <span className="text-[#F66A13]">Workspace</span>
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Title */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Title
-            </label>
-            <input
-              type="text"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          <input
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
           {/* Description */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Description
-            </label>
-            <textarea
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              required
-              rows={3}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          <textarea
+            name="description"
+            rows={3}
+            value={formData.description}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
-          {/* Image URL */}
+          {/* IMAGE SECTION */}
           <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Image URL
-            </label>
-            <div className="flex items-center gap-3">
-              <Upload className="w-5 h-5 text-gray-500" />
-              <input
-                type="text"
-                name="image_url"
-                value={formData.image_url}
-                onChange={handleChange}
-                required
-                placeholder="https://example.com/workspace.jpg"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-              />
-            </div>
+            <label className="block font-semibold mb-2">Workspace Image</label>
+
+            <img
+              src={
+                preview
+                  ? preview
+                  : `https://backspace-backend-1.onrender.com${formData.image_url}`
+              }
+              alt="Workspace"
+              className="h-36 rounded-lg object-cover mb-3"
+            />
+
+            <button
+              type="button"
+              onClick={handleReplaceClick}
+              className="flex items-center gap-2 px-4 py-2 border rounded-lg text-sm hover:bg-gray-100"
+            >
+              <Upload size={16} /> Replace Image
+            </button>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+            />
           </div>
 
           {/* Price */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Price (₹)
-            </label>
-            <input
-              type="number"
-              name="price"
-              value={formData.price}
-              onChange={handleChange}
-              required
-              min="0"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          <input
+            type="number"
+            name="price"
+            value={formData.price}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
           {/* Discount */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Discount (%)
-            </label>
-            <input
-              type="number"
-              name="discount"
-              value={formData.discount}
-              onChange={handleChange}
-              min="0"
-              max="100"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          <input
+            type="number"
+            name="discount"
+            value={formData.discount}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
-          {/* Location */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Location
-            </label>
-            <input
-              type="text"
-              name="location"
-              value={formData.location}
-              onChange={handleChange}
-              required
-              placeholder="e.g. Bangalore, Pune"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          {/* Pricing Type */}
+          <select
+            name="pricing_type"
+            value={formData.pricing_type}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded-lg"
+          >
+            <option value="per_hour">Per Hour</option>
+            <option value="per_day">Per Day</option>
+            <option value="per_month">Per Month</option>
+          </select>
 
-          {/* CTA Text */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              CTA Text
-            </label>
-            <input
-              type="text"
-              name="cta_text"
-              value={formData.cta_text}
-              onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          {/* CTA */}
+          <input
+            name="cta_text"
+            value={formData.cta_text}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
-          {/* CTA URL */}
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              CTA URL
-            </label>
-            <input
-              type="text"
-              name="cta_url"
-              value={formData.cta_url}
-              onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none"
-            />
-          </div>
+          <input
+            name="cta_url"
+            value={formData.cta_url}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded-lg"
+          />
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
-            type="submit"
             disabled={saving}
-            className="w-full py-3 bg-gradient-to-r from-black/80 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold rounded-lg transition-all duration-300 shadow-md hover:shadow-xl"
+            className="w-full py-3 bg-gradient-to-r from-black/80 to-[#f66a13] text-white rounded-lg"
           >
             {saving ? "Updating..." : "Update Workspace"}
           </button>
 
-          {/* Message */}
           {message && (
-            <p
-              className={`text-center mt-4 font-medium ${
-                message.startsWith("✅") ? "text-green-600" : "text-red-600"
-              }`}
-            >
-              {message}
-            </p>
+            <p className="text-center text-green-600 mt-3">{message}</p>
           )}
         </form>
       </motion.div>

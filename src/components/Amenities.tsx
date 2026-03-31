@@ -9,7 +9,7 @@ import {
   Zap,
   Wind,
   Users,
-  BookOpen,
+  Armchair,
   Phone,
   Clock,
 } from "lucide-react";
@@ -25,7 +25,7 @@ const amenities = [
   { icon: Zap, title: "Power Backup", description: "Uninterrupted power" },
   { icon: Wind, title: "AC Workspace", description: "Climate controlled" },
   { icon: Users, title: "Community Events", description: "Networking opportunities" },
-  { icon: BookOpen, title: "Library Access", description: "Resource library" },
+  { icon: Armchair, title: "Lounge Access", description: "Resource library" },
   { icon: Phone, title: "Reception Services", description: "Professional front desk" },
   { icon: Clock, title: "24/7 Access", description: "Work anytime" },
 ];
@@ -89,13 +89,13 @@ export default function Amenities() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            World-Class <span className="text-red-600">Amenities</span>
+            World-Class <span className="text-[#F66A13]">Amenities</span>
           </h2>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="origin-center w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"
+            className="origin-center w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"
           ></motion.div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Everything you need to work productively and comfortably, all under one roof.
@@ -132,7 +132,7 @@ export default function Amenities() {
             >
               <div className="flex flex-col items-center text-center space-y-3">
                 <motion.div
-                  className="w-14 h-14 bg-gradient-to-br from-black/80 to-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300"
+                  className="w-14 h-14 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 1 }}
                 >
@@ -151,7 +151,7 @@ export default function Amenities() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-20 bg-gradient-to-r from-black/80 to-red-600 rounded-2xl p-10 md:p-14 text-center text-white shadow-2xl relative overflow-hidden"
+          className="mt-20 bg-gradient-to-r from-black/80 to-[#F66A13] rounded-2xl p-10 md:p-14 text-center text-white shadow-2xl relative overflow-hidden"
         >
           <motion.div
             className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-red-600/30 via-transparent to-black/20 opacity-30"
@@ -168,7 +168,7 @@ export default function Amenities() {
             onClick={() =>
               document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
             }
-            className="bg-white text-red-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 relative z-10"
+            className="bg-white text-[#F66A13] hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 relative z-10"
           >
             Schedule Tour
           </button>

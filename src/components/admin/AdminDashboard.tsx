@@ -36,58 +36,69 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+async function fetchWorkspaces() {
+  try {
+    const res = await axios.get(
+      "https://backspace-backend-1.onrender.com/api/workspaces"
+    );
+    setWorkspaces(res.data);
+  } catch (error) {
+    console.error("Error fetching workspaces:", error);
+  }
+}
 
   useEffect(() => {
     fetchWorkspaces();
     fetchContacts();
   }, []);
 
-  async function fetchWorkspaces() {
-    try {
-      const res = await axios.get("http://localhost:5000/api/workspaces");
-      setWorkspaces(res.data);
-    } catch (error) {
-      console.error("Error fetching workspaces:", error);
-    }
-  }
+
+
 
   async function fetchContacts() {
     try {
-      const res = await axios.get("http://localhost:5000/api/contact"); // ✅ Corrected endpoint
+      const res = await axios.get("https://backspace-backend-1.onrender.com/api/contact"); // ✅ Corrected endpoint
       setContacts(res.data);
     } catch (error) {
       console.error("Error fetching contacts:", error);
     }
   }
 
-  async function handleDeleteWorkspace(id: string) {
-    if (!confirm("Are you sure you want to delete this workspace?")) return;
+ async function handleDeleteWorkspace(id: string) {
+  if (!confirm("Are you sure you want to delete this workspace?")) return;
 
-    try {
-      const token = localStorage.getItem("adminToken");
-      const res = await axios.delete(`http://localhost:5000/api/workspaces/${id}`, {
+  const token = localStorage.getItem("adminToken");
+  if (!token) {
+    alert("Session expired. Please login again.");
+    navigate("/admin-signup");
+    return;
+  }
+
+  try {
+    const res = await axios.delete(
+      `https://backspace-backend-1.onrender.com/api/workspaces/${id}`,
+      {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      });
-
-      if (res.data.success) {
-        alert("✅ " + res.data.message);
-        fetchWorkspaces();
-      } else {
-        alert("❌ " + (res.data.message || "Failed to delete workspace."));
       }
-    } catch (error: any) {
-      console.error("Error deleting workspace:", error);
-      alert("❌ Unauthorized or session expired. Please log in again.");
+    );
+
+    if (res.data.success) {
+      fetchWorkspaces();
     }
+  } catch (error) {
+    console.error("Error deleting workspace:", error);
+    alert("Unauthorized or token expired");
   }
+}
+
 
   async function handleSaveWorkspace(workspace: Workspace) {
     if (!workspace._id) return;
     setLoading(true);
     try {
-      await axios.put(`http://localhost:5000/api/workspaces/${workspace._id}`, workspace);
+      await axios.put(`https://backspace-backend-1.onrender.com/api/workspaces/${workspace._id}`, workspace);
       setEditingWorkspace(null);
       fetchWorkspaces();
     } catch (error) {
@@ -97,11 +108,17 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     }
   }
 
-  const handleLogout = () => {
-    localStorage.removeItem("adminToken");
-    navigate("/admin-signup");
-    if (onLogout) onLogout();
-  };
+  const handleLogout = async () => {
+  await axios.post(
+    "https://backspace-backend-1.onrender.com/api/admin/logout",
+    {},
+    { withCredentials: true }
+  );
+
+  navigate("/admin-signup");
+  if (onLogout) onLogout();
+};
+
 
   return (
     <div className="min-h-screen bg-gray-50 pt-28"> {/* ✅ Added padding-top to fix overlap */}
@@ -111,14 +128,14 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
           <div className="flex justify-between items-center h-16">
             <RouterLink
               to="/"
-              className="text-2xl font-bold text-gray-900 hover:text-red-600 transition-colors"
+              className="text-2xl font-bold text-gray-900 hover:text-[#f66a13] transition-colors"
             >
-              Back<span className="text-red-600">space</span> Admin
+              Back<span className="text-[#f66a13]">space</span> Admin
             </RouterLink>
 
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 text-gray-700 hover:text-red-600 transition-colors"
+              className="flex items-center gap-2 text-gray-700 hover:text-[#f66a13] transition-colors"
             >
               <LogOut className="w-5 h-5" />
               Logout
@@ -135,7 +152,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             onClick={() => setActiveTab("workspaces")}
             className={`px-6 py-3 rounded-lg font-semibold transition-all ${
               activeTab === "workspaces"
-                ? "bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg"
+                ? "bg-gradient-to-r from-[#f77423] to-[#f66a13] text-white shadow-lg"
                 : "bg-white text-gray-700 hover:bg-gray-50"
             }`}
           >
@@ -146,7 +163,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             onClick={() => setActiveTab("contacts")}
             className={`px-6 py-3 rounded-lg font-semibold transition-all ${
               activeTab === "contacts"
-                ? "bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg"
+                ? "bg-gradient-to-r from-[#f77423] to-[#f66a13] text-white shadow-lg"
                 : "bg-white text-gray-700 hover:bg-gray-50"
             }`}
           >
@@ -160,7 +177,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">Manage Workspaces</h2>
               <RouterLink to="/add-workspace">
-                <button className="flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-2 rounded-lg hover:from-red-600 hover:to-red-700 transition-all">
+                <button className="flex items-center gap-2 bg-gradient-to-r from-[#f77423] to-[#f66a13] text-white px-4 py-2 rounded-lg hover:from-[#F66A13] hover:to-[#EC6009] transition-all">
                   <Plus className="w-5 h-5" />
                   Add Workspace
                 </button>
@@ -186,7 +203,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   ) : (
                     <div className="flex gap-4">
                       <img
-                        src={workspace.image_url}
+                       src={workspace.image_url}
                         alt={workspace.title}
                         className="w-32 h-32 object-cover rounded-lg"
                       />
@@ -198,25 +215,20 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                         <div className="flex gap-4 text-sm">
                           <span className="text-gray-700">Price: ₹{workspace.price}</span>
                           <span className="text-gray-700">Discount: {workspace.discount}%</span>
-                          <span
-                            className={
-                              workspace.is_active ? "text-green-600" : "text-red-600"
-                            }
-                          >
-                            {workspace.is_active ? "Active" : "Inactive"}
-                          </span>
+                          
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <button
-                          onClick={() => setEditingWorkspace(workspace)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                        >
-                          <Edit className="w-5 h-5" />
-                        </button>
+                       <button
+  onClick={() => navigate(`/edit-workspace/${workspace._id}`)}
+  className="p-2 text-[#f66a13] hover:bg-red-50 rounded-lg transition-colors"
+>
+  <Edit className="w-5 h-5" />
+</button>
+
                         <button
                           onClick={() => handleDeleteWorkspace(workspace._id!)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="p-2 text-[#f66a13] hover:bg-red-50 rounded-lg transition-colors"
                         >
                           <Trash2 className="w-5 h-5" />
                         </button>
@@ -264,7 +276,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             const newStatus = e.target.value;
             try {
               const res = await axios.put(
-                `http://localhost:5000/api/contact/${contact._id}`,
+                `https://backspace-backend-1.onrender.com/api/contact/${contact._id}`,
                 { status: newStatus, remark: contact.remark || "" } // ✅ Send both
               );
               if (res.data.success) {
@@ -286,7 +298,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                 ? "bg-yellow-50 border-yellow-400 text-yellow-700"
                 : contact.status === "contacted"
                 ? "bg-green-50 border-green-400 text-green-700"
-                : "bg-red-50 border-red-400 text-red-700"
+                : "bg-red-50 border-[#F8833A] text-[#f66a13]"
             }`}
         >
           <option value="pending">Pending</option>
@@ -312,7 +324,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             const newRemark = e.target.value;
             try {
               const res = await axios.put(
-                `http://localhost:5000/api/contact/${contact._id}`,
+                `https://backspace-backend-1.onrender.com/api/contact/${contact._id}`,
                 { status: contact.status, remark: newRemark } // ✅ Send both
               );
               if (!res.data.success) {
@@ -323,7 +335,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
             }
           }}
           placeholder="Add remark..."
-          className="w-full border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-red-400 outline-none"
+          className="w-full border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-[#F8833A] outline-none"
         />
       </td>
 
@@ -401,15 +413,7 @@ function WorkspaceEditForm({
         className="w-full px-3 py-2 border border-gray-300 rounded-lg"
         placeholder="Image URL"
       />
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={workspace.is_active}
-          onChange={(e) => onChange({ ...workspace, is_active: e.target.checked })}
-          className="rounded"
-        />
-        <span className="text-sm text-gray-700">Active</span>
-      </label>
+      
       <div className="flex gap-2">
         <button
           onClick={onSave}

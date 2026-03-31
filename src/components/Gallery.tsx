@@ -1,48 +1,82 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import Img1 from '../assets/elegant corridor.jpeg';
+import Img2 from '../assets/dedicated desk.jpeg';
+import Img3 from '../assets/backspace bay.jpeg';
+import Img4 from '../assets/lounge.jpeg';
+import Img5 from '../assets/hot desk.jpg';
+import Img6 from '../assets/9 seater team cabin room.jpeg';
+import Img7 from '../assets/breakout zone .jpeg';
+import Img8 from '../assets/calling booth.jpeg';
+import Img9 from '../assets/Director cabin.jpeg';
+import Img10 from '../assets/4 seater team cabin .jpeg';
+import Img11 from '../assets/conference.jpeg';
+import Img12 from '../assets/meeting.jpg';
 
 const galleryImages = [
   {
-    url: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg',
-    caption: 'Modern Office Spaces',
-    category: 'workspace',
-  },
-  {
-    url: 'https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg',
-    caption: 'Collaborative Areas',
-    category: 'workspace',
-  },
-  {
-    url: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg',
-    caption: 'Meeting Rooms',
-    category: 'workspace',
-  },
-  {
-    url: 'https://images.pexels.com/photos/1181607/pexels-photo-1181607.jpeg',
-    caption: 'Private Cabins',
-    category: 'workspace',
-  },
-  {
-    url: 'https://images.pexels.com/photos/380768/pexels-photo-380768.jpeg',
-    caption: 'Breakout Zones',
+    url: Img1,
+    caption: 'Elegant Corridor',
     category: 'amenities',
   },
   {
-    url: 'https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg',
-    caption: 'Conference Hall',
+    url: Img2,
+    caption: 'Dedicated Desks',
     category: 'workspace',
   },
   {
-    url: 'https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg',
-    caption: 'Event Space',
-    category: 'events',
-  },
-  {
-    url: 'https://images.pexels.com/photos/1181443/pexels-photo-1181443.jpeg',
-    caption: 'Hot Desk Area',
+    url: Img3,
+    caption: 'Backspace Bay',
     category: 'workspace',
   },
+  {
+    url: Img4,
+    caption: 'Lounge Area',
+    category: 'amenities',
+  },
+  {
+    url: Img5,
+    caption: 'Hot Desks',
+    category: 'workspace',
+  },
+  {
+    url: Img6,
+    caption: '9 Seater Team Cabin',
+    category: 'workspace',
+  },
+  {
+    url: Img7,
+    caption: 'Breakout Zone',
+    category: 'amenities',
+  },
+  {
+    url: Img8,
+    caption: 'Calling Booth',
+    category: 'amenities',
+  },
+  {
+    url: Img9,
+    caption: 'Director Cabin',
+    category: 'workspace',
+  },
+  {
+    url: Img10,
+    caption: '4 Seater Team Cabin',
+    category: 'workspace',
+  },
+
+  {
+    url: Img11,
+    caption: 'Conference Room',
+    category: 'workspace',
+  },
+  {
+    url: Img12,
+    caption: 'Meeting Room',
+    category: 'workspace',
+  },
+
 ];
 
 export default function Gallery() {
@@ -59,9 +93,9 @@ export default function Gallery() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-           See Our <span className="text-red-600"> Work Places</span>
+           See Our <span className="text-[#F66A13]"> Work Places</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-red-600 mx-auto mb-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"></div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Take a virtual tour of our stunning workspace and amenities
           </p>
@@ -87,7 +121,7 @@ export default function Gallery() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-white font-semibold text-lg">{image.caption}</p>
-                  <p className="text-red-300 text-sm">{image.category}</p>
+                  <p className="text-[#F66A13] text-sm">{image.category}</p>
                 </div>
               </div>
             </motion.div>
@@ -105,7 +139,7 @@ export default function Gallery() {
             onClick={() => setSelectedImage(null)}
           >
             <button
-              className="absolute top-4 right-4 text-white hover:text-red-400 transition-colors"
+              className="absolute top-4 right-4 text-white hover:text-[#F66A13] transition-colors"
               onClick={() => setSelectedImage(null)}
             >
               <X className="w-8 h-8" />
@@ -125,7 +159,7 @@ export default function Gallery() {
               />
               <div className="text-center mt-4">
                 <p className="text-white text-xl font-semibold">{selectedImage.caption}</p>
-                <p className="text-red-300">{selectedImage.category}</p>
+                <p className="text-[#F66A13]">{selectedImage.category}</p>
               </div>
             </motion.div>
           </motion.div>
