@@ -25,6 +25,7 @@ export default function Navbar() {
     { label: "Gallery", path: "/gallery" },
     { label: "Testimonials", path: "/testimonials" },
     { label: "Contact", path: "/contact" },
+    { label: "Blog", path: "https://www.backspacecoworking.com/blog/", external: true }
   ];
 
   return (
@@ -49,19 +50,29 @@ export default function Navbar() {
 
           {/* ✅ Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => navigate(link.path)}
-                className={`font-medium transition-colors ${
-                  location.pathname === link.path
-                    ? "text-[#f77423]"
-                    : "text-black hover:text-[#f77423]"
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
+           {navLinks.map((link) =>
+  link.external ? (
+    <a
+      key={link.label}
+      href={link.path}
+      className="font-medium text-black transition-colors hover:text-[#f77423]"
+    >
+      {link.label}
+    </a>
+  ) : (
+    <button
+      key={link.label}
+      onClick={() => navigate(link.path)}
+      className={`font-medium transition-colors ${
+        location.pathname === link.path
+          ? "text-[#f77423]"
+          : "text-black hover:text-[#f77423]"
+      }`}
+    >
+      {link.label}
+    </button>
+  )
+)}
 
             {/* ✅ Admin Icon */}
             <button
@@ -111,22 +122,33 @@ export default function Navbar() {
             className="md:hidden bg-black text-white shadow-lg overflow-hidden"
           >
             <div className="px-4 py-6 space-y-4">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => {
-                    navigate(link.path);
-                    setIsOpen(false);
-                  }}
-                  className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${
-                    location.pathname === link.path
-                      ? "text-[#f77423] bg-red-600/10"
-                      : "hover:text-[#f77423] hover:bg-red-600/10"
-                  }`}
-                >
-                  {link.label}
-                </button>
-              ))}
+              {navLinks.map((link) =>
+  link.external ? (
+    <a
+      key={link.label}
+      href={link.path}
+      onClick={() => setIsOpen(false)}
+      className="block w-full text-left px-4 py-2 rounded-lg transition-colors hover:text-[#f77423] hover:bg-red-600/10"
+    >
+      {link.label}
+    </a>
+  ) : (
+    <button
+      key={link.label}
+      onClick={() => {
+        navigate(link.path);
+        setIsOpen(false);
+      }}
+      className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${
+        location.pathname === link.path
+          ? "text-[#f77423] bg-red-600/10"
+          : "hover:text-[#f77423] hover:bg-red-600/10"
+      }`}
+    >
+      {link.label}
+    </button>
+  )
+)}
 
               {/* ✅ Admin + Book Now for Mobile */}
               <div className="flex items-center justify-between gap-4 pt-3 border-t border-gray-700">

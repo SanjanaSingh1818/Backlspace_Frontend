@@ -81,63 +81,85 @@ export default function Contact() {
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
 
             <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Visit Us</h4>
-                 <p className="text-gray-600">
-  <a
-    href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="hover:text-[#F66A13] transition-colors"
-  >
-    B.K. Tower, H-65,<br />
-    Sector-63, Noida,<br />
-    Uttar Pradesh 201301
-  </a>
-</p>
+              {/* Address */}
+             <div className="space-y-4">
+  <h4 className="font-semibold text-gray-900">Visit Us</h4>
 
-                </div>
-              </div>
+  {/* Noida Office */}
+  <div className="flex items-start gap-4">
+    <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
+      <MapPin className="w-6 h-6 text-white" />
+    </div>
 
+    <a
+      href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-gray-600 hover:text-[#F66A13] transition-colors"
+    >
+      <p className="font-semibold text-gray-900">Noida</p>
+      <p>
+       B.K. Tower,
+        H-65, Sector-63, Noida, Uttar Pradesh 201301
+      </p>
+    </a>
+  </div>
+
+  {/* Delhi Office */}
+  <div className="flex items-start gap-4">
+    <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
+      <MapPin className="w-6 h-6 text-white" />
+    </div>
+
+    <a
+      href="https://maps.app.goo.gl/r1cgiKKh1nTPVLuE8"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-gray-600 hover:text-[#F66A13] transition-colors"
+    >
+      <p className="font-semibold text-gray-900">Delhi</p>
+      <p>
+      Barakhamba
+        Road, Connaught Place, New Delhi 110001
+      </p>
+    </a>
+  </div>
+</div>
+              {/* Phone */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
+
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Call Us</h4>
                   <p className="text-gray-600">
-  <a
-    href="tel:+919999385375"
-    className="hover:text-[#F66A13] transition-colors"
-  >
-    +91 99993 85375
-  </a>
-  <br />
-  Mon–Sat: 9:00 AM – 7:00 PM
-</p>
-
+                    <a
+                      href="tel:+919999385375"
+                      className="hover:text-[#F66A13] transition-colors"
+                    >
+                      +91 99993 85375
+                    </a>
+                    <br />
+                    Mon–Sat: 9:00 AM – 7:00 PM
+                  </p>
                 </div>
               </div>
 
+              {/* Email */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
+
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Email Us</h4>
-                  <p className="text-gray-600">
-  <a
-    href="mailto:info@backspacecoworking.com"
-    className="hover:text-[#F66A13] transition-colors"
-  >
-    info@backspacecoworking.com
-  </a>
-</p>
-
+                  <a
+                    href="mailto:info@backspacecoworking.com"
+                    className="text-gray-600 hover:text-[#F66A13] transition-colors"
+                  >
+                    info@backspacecoworking.com
+                  </a>
                 </div>
               </div>
             </div>
@@ -218,7 +240,7 @@ export default function Contact() {
                   <option value="conference_room">Conference Room</option>
                   <option value="flexi_office">Flexi Office</option>
                   <option value="day_pass">Day Pass</option>
-                  
+
                 </select>
               </div>
 

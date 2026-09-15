@@ -1,36 +1,48 @@
 import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
+
+const testimonials = [
+  {
+    name: "singh yogit",
+    date: "5 months ago",
+    content:
+      "I recently visited this co-working space and was highly impressed. Being near the metro is a huge time-saver. The environment is kept very silent; I needed a professional, no-distractions zone. Definitely one of the best co-working spaces—great vibes and very well maintained.",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/102720747680717719852/reviews?hl=en-GB",
+  },
+  {
+    name: "poonam bansal",
+    date: "5 months ago",
+    content:
+      "B.K. Towers is a great office space whether you are looking for short term or long term. I was visiting from the US and rented this on a short-term basis—I loved it. The conference rooms are very functional, and the place is well maintained and managed. This spot is my next go-to whenever I travel to Delhi.",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/112174040549950706214/reviews?hl=en-GB",
+  },
+  {
+    name: "anchal agarwal",
+    date: "5 months ago",
+    content:
+      "Great place to work! It provides the best amenities and is near the metro station, making it convenient for travellers. I took a one-day pass and had a wonderful experience.",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/107408564594759505863/reviews?hl=en-GB",
+  },
+  {
+    name: "DEEPA GUPTA",
+    date: "a month ago",
+    content:
+      "It feels like a second home—lovely environment and hospitable staff. The nearby metro station makes it even more attractive, and the prices are reasonable compared with other places.",
+    reviewUrl:
+      "https://www.google.com/maps/contrib/111411788969593124669/reviews?hl=en-GB",
+  },
+];
 
 export default function Testimonials() {
-  const testimonials = [
-    {
-      name: "Mehwish",
-      role: "Product Manager",
-      content:
-        "Compliment interested discretion estimating on stimulated apartments oh.",
-    },
-    {
-      name: "Elizabeth Jeff",
-      role: "UI Designer",
-      content:
-        "Dear so sing when in find read of call. As distrusts behaviour abilities defective is.",
-    },
-    {
-      name: "Emily Thomas",
-      role: "Marketing Lead",
-      content:
-        "Never at water me might. On formed merits hunted unable merely by mr whence or.",
-    },
-  ];
-
   return (
     <section
       id="testimonials"
       className="py-24 bg-[#0f0f0f] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-
-        {/* LEFT CONTENT */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -46,106 +58,59 @@ export default function Testimonials() {
             focused work, collaboration, and growth.
           </p>
 
-         <a
-  href="https://www.google.com/search?q=BackSpace+Coworking+Space+Reviews"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-block bg-[#f77728] text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 transition"
->
-  View More
-</a>
-
+          <a
+            href="https://www.google.com/search?q=BackSpace+Coworking+Space+Reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-[#f77728] text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 transition"
+          >
+            View More
+          </a>
         </motion.div>
 
-        {/* RIGHT STACKED CARDS */}
-        <div className="relative">
-          <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-[#f77728] text-2xl">
-            ✨
-          </div>
-
-          {/* Card 1 */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="bg-[#111] rounded-xl p-6 shadow-lg max-w-md border border-gray-800"
-          >
-            <div className="flex items-start gap-3">
-              <Quote className="text-[#f77728] w-5 h-5" />
-              <p className="text-sm text-gray-300">
-                {testimonials[0].content}
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
-                M
-              </div>
-              <div>
-                <h4 className="font-semibold text-sm text-white">
-                  {testimonials[0].name}
-                </h4>
-                <p className="text-xs text-gray-400">
-                  {testimonials[0].role}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {testimonials.map((testimonial, index) => (
+            <motion.article
+              key={testimonial.name}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={`bg-[#111] rounded-xl p-6 shadow-lg border ${
+                index === 1 ? "border-[#f77728]" : "border-gray-800"
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <Quote className="text-[#f77728] w-5 h-5 shrink-0" />
+                <p className="text-sm leading-6 text-gray-300">
+                  {testimonial.content}
                 </p>
               </div>
-            </div>
-          </motion.div>
-
-          {/* Card 2 */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="bg-[#1a1a1a] rounded-xl p-6 shadow-xl max-w-md ml-12 -mt-6 relative z-10 border border-[#f77728]"
-          >
-            <div className="flex items-start gap-3">
-              <Quote className="text-[#f77728] w-5 h-5" />
-              <p className="text-sm text-gray-300">
-                {testimonials[1].content}
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
-                E
+              <div className="mt-4 flex items-center gap-3">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
+                  {testimonial.name.charAt(0).toUpperCase()}
+                </div>
+                <div>
+                  <a
+                    href={testimonial.reviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-sm text-white hover:text-[#f77728] transition-colors"
+                  >
+                    {testimonial.name}
+                  </a>
+                  <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                    <span>Google review · {testimonial.date}</span>
+                    <Star
+                      className="w-3 h-3 fill-[#f77728] text-[#f77728]"
+                      aria-label="5 stars"
+                    />
+                    <span>5</span>
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-sm text-white">
-                  {testimonials[1].name}
-                </h4>
-                <p className="text-xs text-gray-400">
-                  {testimonials[1].role}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Card 3 */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="bg-[#111] rounded-xl p-6 shadow-lg max-w-md ml-6 -mt-6 border border-gray-800"
-          >
-            <div className="flex items-start gap-3">
-              <Quote className="text-[#f77728] w-5 h-5" />
-              <p className="text-sm text-gray-300">
-                {testimonials[2].content}
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
-                E
-              </div>
-              <div>
-                <h4 className="font-semibold text-sm text-white">
-                  {testimonials[2].name}
-                </h4>
-                <p className="text-xs text-gray-400">
-                  {testimonials[2].role}
-                </p>
-              </div>
-            </div>
-          </motion.div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

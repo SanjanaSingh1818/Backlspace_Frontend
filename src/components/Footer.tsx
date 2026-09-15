@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin,  Instagram, MessageSquare, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, MessageSquare, Linkedin } from 'lucide-react';
 import logo from "../assets/white-logo-bg.png";
 
 
@@ -13,39 +13,39 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
-  {/* Logo Image */}
-<img src={logo} alt="Backspace Logo" className="h-12 w-auto mb-4 object-contain" />
+            {/* Logo Image */}
+            <img src={logo} alt="Backspace Logo" className="h-12 w-auto mb-4 object-contain" />
 
 
-  <p className="text-gray-400 mb-4">
-    Your Space to Think, <br /> Collaborate, and Grow.
-  </p>
+            <p className="text-gray-400 mb-4">
+              Your Space to Think, <br /> Collaborate, and Grow.
+            </p>
 
-  <div className="flex gap-3">
- 
+            <div className="flex gap-3">
 
-    <a
-      href="https://www.instagram.com/backspacecoworking?igsh=dTgwMTl1Z2NrdDFo"
-      className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
-    >
- 
-      <Instagram className="w-5 h-5" />
-    </a>
 
-    <a
-      href="https://wa.me/+919999385375?text=Hello%20Backspace%20Coworking!%20I'm%20interested%20in%20your%20workspace%20solutions.%20Can%20you%20provide%20more%20details%3F"
-      className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
-    >
-      <MessageSquare className="w-5 h-5" />
-    </a>
-    <a
-      href="https://www.linkedin.com/company/backspacecoworking/"
-      className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
-    >
-      <Linkedin className="w-5 h-5" />
-    </a>
-  </div>
-</div>
+              <a
+                href="https://www.instagram.com/backspacecoworking?igsh=dTgwMTl1Z2NrdDFo"
+                className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
+              >
+
+                <Instagram className="w-5 h-5" />
+              </a>
+
+              <a
+                href="https://wa.me/+919999385375?text=Hello%20Backspace%20Coworking!%20I'm%20interested%20in%20your%20workspace%20solutions.%20Can%20you%20provide%20more%20details%3F"
+                className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
+              >
+                <MessageSquare className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/backspacecoworking/"
+                className="w-10 h-10 bg-white/10 hover:bg-[#F66A13] rounded-full flex items-center justify-center transition-all duration-300"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
 
 
           <div>
@@ -106,72 +106,105 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-lg font-bold mb-4">Contact Info</h4>
-            <ul className="space-y-3">
-  {/* Address */}
-  <li className="flex items-start gap-2 text-gray-400">
-    <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
-    <a
-      href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:text-[#F66A13] transition-colors"
-    >
-      B.K. Tower, H-65,<br />
-      Sector-63, Noida,<br />
-      Uttar Pradesh 201301
-    </a>
-  </li>
+      <div>
+  <h4 className="text-lg font-bold mb-4">Contact Info</h4>
 
-  {/* Phone */}
-  <li className="flex items-center gap-2 text-gray-400">
-    <Phone className="w-5 h-5 flex-shrink-0" />
-    <a
-      href="tel:+919999385375"
-      className="hover:text-[#F66A13] transition-colors"
-    >
-      +91 99993 85375
-    </a>
-  </li>
+  <ul className="space-y-4">
+    {/* Noida Address */}
+    <li className="flex items-start gap-2 text-gray-400">
+      <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
 
-  {/* Email */}
-  <li className="flex items-center gap-2 text-gray-400">
-    <Mail className="w-5 h-5 flex-shrink-0" />
-    <a
-      href="mailto:info@backspacecoworking.com"
-      className="hover:text-[#F66A13] transition-colors"
-    >
-      info@backspacecoworking.com
-    </a>
-  </li>
-</ul>
+      <a
+        href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-[#F66A13] transition-colors"
+      >
+        <span className="block font-semibold text-white">Noida</span>
 
-          </div>
+        <span className="block mt-1">
+         
+          B.K. Tower, H-65,
+          <br />
+          Sector-63, Noida,
+          <br />
+          Uttar Pradesh 201301
+        </span>
+      </a>
+    </li>
+
+    {/* Delhi Address */}
+    <li className="flex items-start gap-2 text-gray-400">
+      <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
+
+      <a
+        href="https://maps.app.goo.gl/r1cgiKKh1nTPVLuE8"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-[#F66A13] transition-colors"
+      >
+        <span className="block font-semibold text-white">Delhi</span>
+
+        <span className="block mt-1">
+          
+          Barakhamba Road,
+          <br />
+          Connaught Place,
+          <br />
+          New Delhi 110001
+        </span>
+      </a>
+    </li>
+
+    {/* Phone */}
+    <li className="flex items-center gap-2 text-gray-400">
+      <Phone className="w-5 h-5 flex-shrink-0" />
+
+      <a
+        href="tel:+919999385375"
+        className="hover:text-[#F66A13] transition-colors"
+      >
+        +91 99993 85375
+      </a>
+    </li>
+
+    {/* Email */}
+    <li className="flex items-center gap-2 text-gray-400">
+      <Mail className="w-5 h-5 flex-shrink-0" />
+
+      <a
+        href="mailto:info@backspacecoworking.com"
+        className="hover:text-[#F66A13] transition-colors"
+      >
+        info@backspacecoworking.com
+      </a>
+    </li>
+  </ul>
+</div>
         </div>
 
         <div className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-  
-  {/* Left */}
-  <p className="text-gray-400 text-sm">
-    © {new Date().getFullYear()} Backspace Coworking and Managed Offices. All rights reserved.
-  </p>
 
-  {/* Middle */}
-  <p className="text-gray-400 text-sm">
-    Powered by{" "}
-    <a
-      href="https://genesisvirtue.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:text-[#F66A13] transition-colors font-medium"
-    >
-      Genesis Virtue
-    </a>
-  </p>
+          {/* Left */}
+          <p className="text-gray-400 text-sm">
+            © {new Date().getFullYear()} Backspace Coworking and Managed Offices. All rights reserved.
+          </p>
 
-  {/* Right */}
-  {/* <div className="flex gap-6 text-sm">
+          {/* Middle */}
+          <p className="text-gray-400 text-sm">
+            Powered by{" "}
+            <a
+              href="https://genesisvirtue.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#F66A13] transition-colors font-medium"
+            >
+              Genesis Virtue
+            </a>
+          </p>
+
+          {/* Right */}
+          {/* <div className="flex gap-6 text-sm">
     <a href="#" className="text-gray-400 hover:text-[#F66A13] transition-colors">
       Privacy Policy
     </a>
@@ -180,7 +213,7 @@ export default function Footer() {
     </a>
   </div> */}
 
-</div>
+        </div>
 
       </div>
     </footer>

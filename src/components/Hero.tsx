@@ -2,29 +2,32 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
-import img1 from "../assets/img2.jpg";
-import img2 from "../assets/img22.webp";
-import img3 from "../assets/img8.jpg";
-import img4 from "../assets/img7.jpg";
 import backspaceIcon from "../assets/images.png";
-import img from "../assets/heropage.jpeg";
 import sound from "../assets/analog-appliance-button-15-186961.mp3";
+import barakhambaVideo from "../assets/hero-video/barakhamba.mp4";
+import backspaceVideo from "../assets/hero-video/backs space (2).mp4";
 
 export default function Hero() {
-  const images = [img1, img2, img3, img4];
+  const videos = [barakhambaVideo, backspaceVideo];
   const [currentIndex, setCurrentIndex] = useState(0);
-  const timeoutRef = useRef(null);
-  const audioRef = useRef(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     audioRef.current = new Audio(sound);
-    timeoutRef.current = setTimeout(
-      () => setCurrentIndex((prev) => (prev + 1) % images.length),
-      4000
-    );
-    return () => clearTimeout(timeoutRef.current);
-  }, [currentIndex]);
+    return () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentIndex((previous) => (previous + 1) % videos.length);
+    }, 8000);
+
+    return () => window.clearInterval(timer);
+  }, [videos.length]);
 
   const handleKeyPress = () => {
     audioRef.current?.play();
@@ -34,11 +37,21 @@ export default function Hero() {
   return (
     <section className="relative min-h-[80vh] md:min-h-[90vh] py-24 md:py-32 overflow-hidden">
       
-      <img
-        src={img}
-        alt="Hero"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+      {videos.map((video, index) => (
+        <video
+          key={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden={index !== currentIndex}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            index === currentIndex ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source src={video} type="video/mp4" />
+        </video>
+      ))}
 
       <div className="absolute inset-0 bg-black/40"></div>
 
@@ -125,6 +138,20 @@ export default function Hero() {
         <div className="w-full md:w-1/2 hidden md:block" />
       </div>
 
+      <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-3" aria-label="Hero video carousel controls">
+        {videos.map((video, index) => (
+          <button
+            key={video}
+            type="button"
+            onClick={() => setCurrentIndex(index)}
+            aria-label={`Show hero video ${index + 1}`}
+            aria-current={index === currentIndex}
+            className={`h-2.5 rounded-full transition-all ${
+              index === currentIndex ? "w-8 bg-[#F66A13]" : "w-2.5 bg-white/70 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
 
     </section>
   );
