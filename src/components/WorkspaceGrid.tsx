@@ -11,7 +11,8 @@ export default function WorkspaceGrid({
   showLocation = false,
 }: {
   workspaces: ListedWorkspace[];
-  onCtaClick?: () => void;
+  /** Receives the workspace whose CTA was clicked. */
+  onCtaClick?: (workspace: ListedWorkspace) => void;
   showLocation?: boolean;
 }) {
   return (
@@ -20,7 +21,7 @@ export default function WorkspaceGrid({
         <WorkspaceCard
           key={workspace._id}
           workspace={workspace}
-          onCtaClick={onCtaClick}
+          onCtaClick={onCtaClick ? () => onCtaClick(workspace) : undefined}
           // First row loads eagerly so the grid has something painted
           // immediately; the rest stay lazy.
           priority={i < 3}

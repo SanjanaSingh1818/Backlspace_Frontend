@@ -172,9 +172,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
           <WorkspaceGrid
             workspaces={visible}
             showLocation
-            onCtaClick={
-              onCtaClick ? () => onCtaClick(visible[0]) : undefined
-            }
+            onCtaClick={onCtaClick}
           />
         ) : (
           <p className="rounded-2xl bg-white/70 py-12 text-center text-gray-600 shadow-sm">
