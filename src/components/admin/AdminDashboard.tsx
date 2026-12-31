@@ -1,9 +1,9 @@
 import { apiBaseUrl } from "../../lib/apiBase";
-import { locationName } from "../../lib/locations";
+import { LOCATIONS, locationName, normalizeLocation, type LocationId } from "../../lib/locations";
 import { cloudinaryUrl } from "../../lib/cloudinaryImage";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { LogOut, Plus, Edit, Trash2, Save, X } from "lucide-react";
+import { LogOut, Plus, Edit, Trash2, Save, X, MapPin } from "lucide-react";
 import axios from "axios";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 
@@ -30,6 +30,16 @@ interface Contact {
   created_at?: string;
 }
 
+type LocationFilter = LocationId | "all";
+
+const LOCATION_FILTERS: { id: LocationFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  ...LOCATIONS.map((location) => ({ id: location.id as LocationFilter, label: location.name })),
+];
+
+const matchesFilter = (record: { location?: string }, filter: LocationFilter) =>
+  filter === "all" || normalizeLocation(record.location) === filter;
+
 interface AdminDashboardProps {
   onLogout: () => void;
 }
@@ -39,9 +49,21 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [editingWorkspace, setEditingWorkspace] = useState<Workspace | null>(null);
+  const [locationFilter, setLocationFilter] = useState<LocationFilter>("all");
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+
+  const visibleWorkspaces = useMemo(
+    () => workspaces.filter((workspace) => matchesFilter(workspace, locationFilter)),
+    [workspaces, locationFilter]
+  );
+
+  const visibleContacts = useMemo(
+    () => contacts.filter((contact) => matchesFilter(contact, locationFilter)),
+    [contacts, locationFilter]
+  );
+
 async function fetchWorkspaces() {
   try {
     const res = await axios.get(
@@ -169,7 +191,7 @@ async function fetchWorkspaces() {
                 : "bg-white text-gray-700 hover:bg-gray-50"
             }`}
           >
-            Workspaces ({workspaces.length})
+            Workspaces ({visibleWorkspaces.length})
           </button>
 
           <button
@@ -180,8 +202,47 @@ async function fetchWorkspaces() {
                 : "bg-white text-gray-700 hover:bg-gray-50"
             }`}
           >
-            Contact Submissions ({contacts.length})
+            Contact Submissions ({visibleContacts.length})
           </button>
+        </div>
+
+        {/* Location filter - applies to both tabs */}
+        <div
+          className="mb-8 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter by location"
+        >
+          <span className="mr-1 flex items-center gap-1.5 text-sm font-semibold text-gray-600">
+            <MapPin className="h-4 w-4 text-[#f66a13]" />
+            Location
+          </span>
+
+          {LOCATION_FILTERS.map((option) => {
+            const isActive = locationFilter === option.id;
+            const count =
+              activeTab === "workspaces"
+                ? workspaces.filter((w) => matchesFilter(w, option.id)).length
+                : contacts.filter((c) => matchesFilter(c, option.id)).length;
+
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setLocationFilter(option.id)}
+                aria-pressed={isActive}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
+                  isActive
+                    ? "bg-gradient-to-r from-[#f77423] to-[#f66a13] text-white shadow-md"
+                    : "bg-white text-gray-700 shadow-sm hover:bg-gray-50"
+                }`}
+              >
+                {option.label}
+                <span className={isActive ? "ml-1.5 text-white/80" : "ml-1.5 text-gray-400"}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* ---------------- Workspaces Tab ---------------- */}
@@ -197,8 +258,16 @@ async function fetchWorkspaces() {
               </RouterLink>
             </div>
 
+            {visibleWorkspaces.length === 0 && (
+              <p className="rounded-lg bg-white py-10 text-center text-sm text-gray-500 shadow-sm">
+                {workspaces.length === 0
+                  ? "No workspaces yet."
+                  : `No workspaces listed for ${locationName(locationFilter)} yet.`}
+              </p>
+            )}
+
             <div className="grid gap-6">
-              {workspaces.map((workspace) => (
+              {visibleWorkspaces.map((workspace) => (
                 <motion.div
                   key={workspace._id}
                   initial={{ opacity: 0, y: 20 }}
@@ -288,7 +357,7 @@ async function fetchWorkspaces() {
                   </tr>
                 </thead>
               <tbody className="divide-y">
-  {contacts.map((contact) => (
+  {visibleContacts.map((contact) => (
     <tr key={contact._id} className="hover:bg-gray-50 transition-all">
       <td className="px-6 py-4 text-sm text-gray-900 font-medium">{contact.name}</td>
       <td className="px-6 py-4 text-sm text-gray-600">{contact.email}</td>
@@ -391,9 +460,11 @@ async function fetchWorkspaces() {
 </tbody>
 
               </table>
-              {contacts.length === 0 && (
+              {visibleContacts.length === 0 && (
                 <p className="text-center py-8 text-gray-500 text-sm">
-                  No contact submissions yet.
+                  {contacts.length === 0
+                    ? "No contact submissions yet."
+                    : `No contact submissions for ${locationName(locationFilter)} yet.`}
                 </p>
               )}
             </div>

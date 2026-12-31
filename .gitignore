@@ -24,3 +24,6 @@ dist-ssr
 
 # Vite temp config artifacts
 vite.config.ts.timestamp-*
+
+# Local deploy bundle
+dist.zip
