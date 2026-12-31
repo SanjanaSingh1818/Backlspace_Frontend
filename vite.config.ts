@@ -17,4 +17,21 @@ export default defineConfig({
   optimizeDeps: {
     include: ['lucide-react'],
   },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    // Split the big, rarely-changing libraries into their own chunks so a
+    // content change doesn't force visitors to re-download React and
+    // framer-motion on every deploy.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+          icons: ['lucide-react'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 900,
+  },
 });

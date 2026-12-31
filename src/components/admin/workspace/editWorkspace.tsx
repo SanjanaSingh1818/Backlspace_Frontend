@@ -1,4 +1,6 @@
 import { apiBaseUrl } from "../../../lib/apiBase";
+import { LOCATIONS, DEFAULT_LOCATION_ID, normalizeLocation } from "../../../lib/locations";
+import { cloudinaryUrl } from "../../../lib/cloudinaryImage";
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -16,9 +18,11 @@ export default function EditWorkspace() {
     price: "",
     discount: "",
     pricing_type: "per_day",
+    location: DEFAULT_LOCATION_ID as string,
     cta_text: "Book Now",
     cta_url: "#",
     image_url: "",
+    is_active: false,
   });
 
   const [image, setImage] = useState<File | null>(null);
@@ -41,9 +45,11 @@ export default function EditWorkspace() {
           price: res.data.price,
           discount: res.data.discount,
           pricing_type: res.data.pricing_type,
+          location: normalizeLocation(res.data.location),
           cta_text: res.data.cta_text,
           cta_url: res.data.cta_url,
           image_url: res.data.image_url,
+          is_active: Boolean(res.data.is_active),
         });
       } catch (error) {
         setMessage("Failed to load workspace details.");
@@ -59,7 +65,13 @@ export default function EditWorkspace() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const target = e.target;
+    const value =
+      target instanceof HTMLInputElement && target.type === "checkbox"
+        ? target.checked
+        : target.value;
+
+    setFormData((previous) => ({ ...previous, [target.name]: value }));
   };
 
   // Trigger file input
@@ -89,6 +101,8 @@ export default function EditWorkspace() {
       data.append("price", formData.price);
       data.append("discount", formData.discount || "0");
       data.append("pricing_type", formData.pricing_type);
+      data.append("location", formData.location);
+      data.append("is_active", String(formData.is_active));
       data.append("cta_text", formData.cta_text);
       data.append("cta_url", formData.cta_url);
 
@@ -174,7 +188,7 @@ export default function EditWorkspace() {
               src={
                 preview
                   ? preview
-                  : `https://backspace-backend-1.onrender.com${formData.image_url}`
+                  : cloudinaryUrl(formData.image_url, { width: 480, height: 360 })
               }
               alt="Workspace"
               className="h-36 rounded-lg object-cover mb-3"
@@ -227,6 +241,39 @@ export default function EditWorkspace() {
             <option value="per_day">Per Day</option>
             <option value="per_month">Per Month</option>
           </select>
+
+          {/* Location */}
+          <div>
+            <label htmlFor="edit-workspace-location" className="block font-semibold mb-2">
+              Location
+            </label>
+            <select
+              id="edit-workspace-location"
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+              required
+              className="w-full px-4 py-2 border rounded-lg"
+            >
+              {LOCATIONS.map((location) => (
+                <option key={location.id} value={location.id}>
+                  {location.name} &ndash; {location.shortAddress}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Active */}
+          <label className="flex items-center gap-2 font-semibold">
+            <input
+              type="checkbox"
+              name="is_active"
+              checked={formData.is_active}
+              onChange={handleChange}
+              className="h-4 w-4"
+            />
+            Active (visible on the website)
+          </label>
 
           {/* CTA */}
           <input

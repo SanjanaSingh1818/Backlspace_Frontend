@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
+import { cloudinarySrcSet, cloudinaryUrl } from "../lib/cloudinaryImage";
+import { locationName } from "../lib/locations";
 
 interface Workspace {
   _id: string;
@@ -8,7 +10,8 @@ interface Workspace {
   image_url: string;
   price: number;
   discount?: number;
-  pricing_type: "per_hour" | "per_day" | "per_month"; // ✅ added
+  pricing_type: "per_hour" | "per_day" | "per_month";
+  location?: string;
   cta_text: string;
   cta_url: string;
 }
@@ -16,11 +19,21 @@ interface Workspace {
 interface WorkspaceCardProps {
   workspace: Workspace;
   onCtaClick?: () => void;
+  /** Cards above the fold should load eagerly; the rest stay lazy. */
+  priority?: boolean;
+  /** Show which branch this workspace belongs to. */
+  showLocation?: boolean;
 }
+
+// The card image is ~300px on mobile and ~400px in a 3-up desktop grid.
+const IMAGE_WIDTHS = [320, 480, 640, 800];
+const IMAGE_ASPECT = 4 / 3;
 
 export default function WorkspaceCard({
   workspace,
   onCtaClick,
+  priority = false,
+  showLocation = false,
 }: WorkspaceCardProps) {
   const discount = workspace.discount ?? 0;
   const hasDiscount = discount > 0;
@@ -28,7 +41,6 @@ export default function WorkspaceCard({
     ? workspace.price - (workspace.price * discount) / 100
     : workspace.price;
 
-  // ✅ Pricing label mapping
   const pricingLabelMap: Record<Workspace["pricing_type"], string> = {
     per_hour: "/hour",
     per_day: "/day",
@@ -37,12 +49,15 @@ export default function WorkspaceCard({
 
   const pricingLabel = pricingLabelMap[workspace.pricing_type] || "";
 
+  const imageSrc = cloudinaryUrl(workspace.image_url, { width: 640, height: 480 });
+  const imageSrcSet = cloudinarySrcSet(workspace.image_url, IMAGE_WIDTHS, IMAGE_ASPECT);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.4 }}
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
     >
@@ -56,8 +71,15 @@ export default function WorkspaceCard({
       {/* Image Section */}
       <div className="relative h-28 sm:h-64 overflow-hidden rounded-t-2xl bg-gray-100 group">
         <img
-          src={workspace.image_url}
+          src={imageSrc}
+          srcSet={imageSrcSet}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 45vw"
           alt={workspace.title}
+          width={640}
+          height={480}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : "low"}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent"></div>
@@ -69,6 +91,13 @@ export default function WorkspaceCard({
         <h3 className="text-sm sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-[#F66A13] transition-colors">
           {workspace.title}
         </h3>
+
+        {showLocation && (
+          <p className="mb-2 flex items-center gap-1 text-xs text-gray-500">
+            <MapPin className="h-3 w-3 shrink-0 text-[#F66A13]" />
+            {locationName(workspace.location)}
+          </p>
+        )}
 
         {/* Description */}
         <p className="text-gray-600 text-sm mb-4 line-clamp-2">
@@ -82,11 +111,11 @@ export default function WorkspaceCard({
             <div className="flex items-baseline gap-2 max-sm:flex-wrap max-sm:gap-x-1 max-sm:gap-y-0">
               {hasDiscount && (
                 <span className="text-sm text-gray-400 line-through">
-                  ₹{workspace.price.toLocaleString()}
+                  &#8377;{workspace.price.toLocaleString()}
                 </span>
               )}
               <span className="text-lg sm:text-2xl font-bold text-gray-900">
-                ₹{discountedPrice.toLocaleString()}
+                &#8377;{discountedPrice.toLocaleString()}
               </span>
               <span className="text-sm text-gray-500">{pricingLabel}</span>
             </div>

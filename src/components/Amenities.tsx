@@ -126,7 +126,7 @@ export default function Amenities({ headingAs: Heading = "h2" }: { headingAs?: "
               whileHover={{
                 scale: 1.07,
                 rotate: [-2, 2, -2],
-                transition: { duration: 0.4, yoyo: Infinity },
+                transition: { duration: 0.4, repeat: Infinity, repeatType: "reverse" as const },
               }}
               className="group bg-white/70 backdrop-blur-md p-3 sm:p-6 rounded-2xl border border-gray-100 hover:border-red-300 hover:shadow-2xl transition-all duration-500"
             >

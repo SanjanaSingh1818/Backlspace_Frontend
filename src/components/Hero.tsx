@@ -6,10 +6,20 @@ import backspaceIcon from "../assets/images.png";
 import sound from "../assets/analog-appliance-button-15-186961.mp3";
 import barakhambaVideo from "../assets/hero-video/barakhamba.mp4";
 import backspaceVideo from "../assets/hero-video/backs space (2).mp4";
+import barakhambaPoster from "../assets/hero-video/barakhamba-poster.jpg";
+import backspacePoster from "../assets/hero-video/backspace-poster.jpg";
+
+const SLIDES = [
+  { video: barakhambaVideo, poster: barakhambaPoster },
+  { video: backspaceVideo, poster: backspacePoster },
+] as const;
 
 export default function Hero() {
-  const videos = [barakhambaVideo, backspaceVideo];
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Both hero videos used to download on page load, competing with everything
+  // else for bandwidth. Only the first one is fetched up front; the second is
+  // allowed to load shortly after the page settles.
+  const [loadableCount, setLoadableCount] = useState(1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const navigate = useNavigate();
 
@@ -23,11 +33,28 @@ export default function Hero() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setCurrentIndex((previous) => (previous + 1) % videos.length);
+      setCurrentIndex((previous) => (previous + 1) % SLIDES.length);
     }, 8000);
 
     return () => window.clearInterval(timer);
-  }, [videos.length]);
+  }, []);
+
+  // Let the rest of the page load first, then fetch the remaining videos.
+  useEffect(() => {
+    const start = () => setLoadableCount(SLIDES.length);
+    const timer = window.setTimeout(start, 2500);
+
+    if (document.readyState === "complete") {
+      window.setTimeout(start, 1200);
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
 
   const handleKeyPress = () => {
     audioRef.current?.play();
@@ -37,21 +64,30 @@ export default function Hero() {
   return (
     <section className="relative min-h-[80vh] md:min-h-[90vh] py-24 md:py-32 overflow-hidden">
       
-      {videos.map((video, index) => (
-        <video
-          key={video}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden={index !== currentIndex}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            index === currentIndex ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source src={video} type="video/mp4" />
-        </video>
-      ))}
+      {SLIDES.map((slide, index) => {
+        const isActive = index === currentIndex;
+        // Keep the poster visible until this clip is actually allowed to load,
+        // so the hero paints immediately on a slow connection.
+        const canLoad = index < loadableCount || isActive;
+
+        return (
+          <video
+            key={slide.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={slide.poster}
+            preload={index === 0 ? "auto" : "none"}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+              isActive ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {canLoad && <source src={slide.video} type="video/mp4" />}
+          </video>
+        );
+      })}
 
       <div className="absolute inset-0 bg-black/40"></div>
 
@@ -139,9 +175,9 @@ export default function Hero() {
       </div>
 
       <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-3" aria-label="Hero video carousel controls">
-        {videos.map((video, index) => (
+        {SLIDES.map((slide, index) => (
           <button
-            key={video}
+            key={slide.video}
             type="button"
             onClick={() => setCurrentIndex(index)}
             aria-label={`Show hero video ${index + 1}`}

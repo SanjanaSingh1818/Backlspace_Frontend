@@ -12,7 +12,7 @@ export const noidaWorkspaceHours = "Mon\u2013Sat: Open 24 hours. Sunday: Closed.
 const noidaBusiness = {
   "@type": "LocalBusiness",
   "@id": siteOrigin + "/contact#noida",
-  name: brand + " ? B.K. Tower, Noida",
+  name: brand + " \u2013 B.K. Tower, Noida",
   url: siteOrigin + "/contact",
   branchOf: { "@id": organizationId },
   telephone: "+919999385375",
@@ -46,6 +46,36 @@ const noidaBusiness = {
   ],
 };
 
+// The Connaught Place branch is now open, so it gets its own LocalBusiness
+// entry alongside Noida.
+const delhiBusiness = {
+  "@type": "LocalBusiness",
+  "@id": siteOrigin + "/contact#delhi",
+  name: brand + " \u2013 Connaught Place, New Delhi",
+  url: siteOrigin + "/contact",
+  branchOf: { "@id": organizationId },
+  telephone: "+919999385375",
+  image: logo,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "906 & 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place",
+    addressLocality: "New Delhi",
+    addressRegion: "Delhi",
+    postalCode: "110001",
+    addressCountry: "IN",
+  },
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=906%20%26%20907%2C%20Akashdeep%20Building%2C%2026A%2C%20Barakhamba%20Road%2C%20Connaught%20Place%2C%20New%20Delhi%20-%20110001",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: noidaOpenDays,
+      opens: "09:00",
+      closes: "19:00",
+    },
+  ],
+};
+
 export function pageSeo(path, page) {
   const url = siteOrigin + path;
   const title = page.title;
@@ -55,7 +85,7 @@ export function pageSeo(path, page) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      ...(path === "/" || path === "/contact" ? [noidaBusiness] : []),
+      ...(path === "/" || path === "/contact" ? [noidaBusiness, delhiBusiness] : []),
       {
         "@type": "Organization",
         "@id": organizationId,

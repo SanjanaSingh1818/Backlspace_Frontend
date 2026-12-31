@@ -1,5 +1,5 @@
 import { apiBaseUrl } from "../lib/apiBase";
-import { noidaWorkspaceHours } from "../lib/pageSeo.mjs";
+import { LOCATIONS, DEFAULT_LOCATION_ID, getLocation, type LocationId } from "../lib/locations";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
@@ -10,6 +10,7 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
     name: '',
     email: '',
     phone: '',
+    location: DEFAULT_LOCATION_ID as LocationId,
     service_interest: '',
     message: '',
   });
@@ -17,7 +18,7 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -31,6 +32,7 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
           name: '',
           email: '',
           phone: '',
+          location: DEFAULT_LOCATION_ID as LocationId,
           service_interest: '',
           message: '',
         });
@@ -46,7 +48,9 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -84,50 +88,32 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
 
             <div className="space-y-6">
               {/* Address */}
-             <div className="space-y-4">
-  <h4 className="font-semibold text-gray-900">Visit Us</h4>
+            <div className="space-y-4">
+              <h4 className="font-semibold text-gray-900">Visit Us</h4>
 
-  {/* Noida Office */}
-  <div className="flex items-start gap-4">
-    <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
-      <MapPin className="w-6 h-6 text-white" />
-    </div>
+              {LOCATIONS.map((location) => (
+                <div key={location.id} className="flex items-start gap-4">
+                  <div className="w-12 h-12 shrink-0 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
+                    <MapPin className="w-6 h-6 text-white" />
+                  </div>
 
-    <a
-      href="https://maps.app.goo.gl/gT3SaCGFJXQy59KL6"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-gray-600 hover:text-[#F66A13] transition-colors"
-    >
-      <p className="font-semibold text-gray-900">Noida</p>
-      <p>
-       B.K. Tower,
-        H-65, Sector-63, Noida, Uttar Pradesh 201301
-        <br />
-        {noidaWorkspaceHours}
-      </p>
-    </a>
-  </div>
+                  <a
+                    href={location.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-600 hover:text-[#F66A13] transition-colors"
+                  >
+                    <p className="font-semibold text-gray-900">{location.name}</p>
+                    <p>
+                      {location.address}
+                      <br />
+                      {location.hours}
+                    </p>
+                  </a>
+                </div>
+              ))}
+            </div>
 
-  {/* Delhi Office */}
-  <div className="flex items-start gap-4">
-    <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
-      <MapPin className="w-6 h-6 text-white" />
-    </div>
-
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=906%20%26%20907%2C%20Akashdeep%20Building%2C%2026A%2C%20Barakhamba%20Road%2C%20Connaught%20Place%2C%20New%20Delhi%20-%20110001"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-gray-600 hover:text-[#F66A13] transition-colors"
-    >
-      <p className="font-semibold text-gray-900">Delhi</p>
-      <p>
-      906 &amp; 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place, New Delhi - 110001.
-      </p>
-    </a>
-  </div>
-</div>
               {/* Phone */}
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-black/80 to-[#F66A13] rounded-lg flex items-center justify-center">
@@ -167,14 +153,20 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
               </div>
             </div>
 
+            {/* Map follows whichever branch is selected in the form. */}
             <div className="mt-8 rounded-xl overflow-hidden shadow-lg h-64">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0854893716437!2d77.3767409!3d28.627199800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce500543dc0d7%3A0x65c5a597a07b8793!2sBackspace%2C%20B.K.%20Tower!5e0!3m2!1sen!2sin!4v1768819704071!5m2!1sen!2sin"
+                key={formData.location}
+                title={`Map of Backspace ${getLocation(formData.location).name}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(
+                  getLocation(formData.location).address
+                )}&output=embed`}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
               ></iframe>
             </div>
           </motion.div>
@@ -224,6 +216,32 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
                   placeholder="+91 98765 43210"
                 />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-location"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Preferred Location *
+                </label>
+                <select
+                  id="contact-location"
+                  name="location"
+                  required
+                  value={formData.location}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F66A13] focus:border-transparent"
+                >
+                  {LOCATIONS.map((location) => (
+                    <option key={location.id} value={location.id}>
+                      {location.name} &ndash; {location.shortAddress}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-2 text-xs text-gray-500">
+                  {getLocation(formData.location).address}
+                </p>
               </div>
 
               <div>

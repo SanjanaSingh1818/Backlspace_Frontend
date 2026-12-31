@@ -3,6 +3,14 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
+import { prefetchWorkspaces } from "./lib/publicWorkspaces";
+
+// Start the workspaces request immediately, in parallel with React booting,
+// instead of waiting for the grid component to mount. The API lives on Render
+// where a cold start can take seconds, so this head start is worth a lot.
+if (typeof window !== "undefined") {
+  prefetchWorkspaces();
+}
 
 const loadApp = () => import("./App");
 const App = React.lazy(loadApp);

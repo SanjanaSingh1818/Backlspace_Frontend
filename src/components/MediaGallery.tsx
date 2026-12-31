@@ -40,6 +40,8 @@ export default function MediaGallery() {
               <img
                 src={image}
                 alt={`Backspace Coworking media gallery image ${index + 1}`}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/5] h-full w-full object-cover transition-transform duration-500 hover:scale-105"
               />
             </motion.div>

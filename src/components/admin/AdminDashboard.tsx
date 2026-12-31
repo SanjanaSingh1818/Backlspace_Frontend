@@ -1,4 +1,6 @@
 import { apiBaseUrl } from "../../lib/apiBase";
+import { locationName } from "../../lib/locations";
+import { cloudinaryUrl } from "../../lib/cloudinaryImage";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { LogOut, Plus, Edit, Trash2, Save, X } from "lucide-react";
@@ -12,6 +14,7 @@ interface Workspace {
   price: number;
   discount: number;
   image_url: string;
+  location?: string;
   is_active: boolean;
 }
 
@@ -21,7 +24,9 @@ interface Contact {
   email: string;
   phone: string;
   service_interest?: string;
+  location?: string;
   status: string;
+  remark?: string;
   created_at?: string;
 }
 
@@ -200,7 +205,7 @@ async function fetchWorkspaces() {
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-white rounded-lg shadow-md p-6"
                 >
-                  {editingWorkspace?._id === workspace._id ? (
+                  {editingWorkspace && editingWorkspace._id === workspace._id ? (
                     <WorkspaceEditForm
                       workspace={editingWorkspace}
                       onChange={setEditingWorkspace}
@@ -211,8 +216,12 @@ async function fetchWorkspaces() {
                   ) : (
                     <div className="flex gap-4">
                       <img
-                       src={workspace.image_url}
+                        src={cloudinaryUrl(workspace.image_url, { width: 256, height: 256 })}
                         alt={workspace.title}
+                        width={128}
+                        height={128}
+                        loading="lazy"
+                        decoding="async"
                         className="w-32 h-32 object-cover rounded-lg"
                       />
                       <div className="flex-1">
@@ -220,10 +229,21 @@ async function fetchWorkspaces() {
                           {workspace.title}
                         </h3>
                         <p className="text-gray-600 text-sm mb-2">{workspace.description}</p>
-                        <div className="flex gap-4 text-sm">
-                          <span className="text-gray-700">Price: ₹{workspace.price}</span>
+                        <div className="flex flex-wrap items-center gap-3 text-sm">
+                          <span className="text-gray-700">Price: &#8377;{workspace.price}</span>
                           <span className="text-gray-700">Discount: {workspace.discount}%</span>
-                          
+                          <span className="rounded bg-orange-50 px-2 py-0.5 font-medium text-[#f66a13]">
+                            {locationName(workspace.location)}
+                          </span>
+                          <span
+                            className={`rounded px-2 py-0.5 font-medium ${
+                              workspace.is_active
+                                ? "bg-green-50 text-green-700"
+                                : "bg-gray-100 text-gray-600"
+                            }`}
+                          >
+                            {workspace.is_active ? "Active" : "Inactive"}
+                          </span>
                         </div>
                       </div>
                       <div className="flex gap-2">
@@ -260,6 +280,7 @@ async function fetchWorkspaces() {
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Name</th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Email</th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Phone</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Location</th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Interest</th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Status</th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Remark</th>
@@ -272,6 +293,11 @@ async function fetchWorkspaces() {
       <td className="px-6 py-4 text-sm text-gray-900 font-medium">{contact.name}</td>
       <td className="px-6 py-4 text-sm text-gray-600">{contact.email}</td>
       <td className="px-6 py-4 text-sm text-gray-600">{contact.phone}</td>
+      <td className="px-6 py-4 text-sm">
+        <span className="rounded bg-orange-50 px-2 py-0.5 font-medium text-[#f66a13]">
+          {locationName(contact.location)}
+        </span>
+      </td>
       <td className="px-6 py-4 text-sm text-gray-600">
         {contact.service_interest || "-"}
       </td>

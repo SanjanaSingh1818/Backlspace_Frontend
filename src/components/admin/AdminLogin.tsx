@@ -1,31 +1,58 @@
 import { apiBaseUrl } from "../../lib/apiBase";
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Lock, Mail } from "lucide-react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 
-export default function AdminLogin() {
+type AdminLoginProps = {
+  onLoginSuccess?: () => void;
+};
+
+export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  // ✅ Parallax animation
+  // Parallax animation
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const rotateX = useTransform(mouseY, [0, window.innerHeight], [10, -10]);
-  const rotateY = useTransform(mouseX, [0, window.innerWidth], [-10, 10]);
+  const [viewport, setViewport] = useState({ width: 1920, height: 1080 });
+  const rotateX = useTransform(mouseY, [0, viewport.height], [10, -10]);
+  const rotateY = useTransform(mouseX, [0, viewport.width], [-10, 10]);
 
   useEffect(() => {
+    const readViewport = () =>
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+
+    readViewport();
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
     };
+
     window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+    window.addEventListener("resize", readViewport);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", readViewport);
+    };
+  }, [mouseX, mouseY]);
+
+  // Fixed once per mount - previously these were re-randomised on every
+  // keystroke, so the background shapes jumped around while typing.
+  const shapes = useMemo(
+    () =>
+      Array.from({ length: 10 }, (_, i) => ({
+        top: `${(i * 37) % 95}%`,
+        left: `${(i * 53) % 95}%`,
+        duration: 8 + ((i * 7) % 5),
+      })),
+    []
+  );
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,9 +65,14 @@ export default function AdminLogin() {
         password,
       });
 
-      if (res.data.success) {
+      if (res.data.success && res.data.token) {
         localStorage.setItem("adminToken", res.data.token);
-        navigate("/admin/dashboard");
+        // Flip the parent into its authenticated state BEFORE navigating.
+        // /admin and /admin/dashboard render the same component, so the route
+        // change alone does not remount it - without this the dashboard only
+        // appeared after a manual refresh.
+        onLoginSuccess?.();
+        navigate("/admin/dashboard", { replace: true });
       } else {
         setError(res.data.message || "Invalid credentials");
       }
@@ -53,7 +85,7 @@ export default function AdminLogin() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-4 pt-28 overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white">
-      {/* 🔹 Animated background gradient */}
+      {/* Animated background gradient */}
       <motion.div
         className="absolute inset-0 bg-gradient-to-r from-red-900/10 via-red-700/10 to-transparent"
         animate={{
@@ -62,15 +94,17 @@ export default function AdminLogin() {
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />
 
-      {/* 🔹 Floating geometric shapes */}
-      {[...Array(10)].map((_, i) => (
+      {/* Floating geometric shapes */}
+      {shapes.map((shape, i) => (
         <motion.div
           key={i}
-          style={{ rotateX, rotateY }}
+          aria-hidden="true"
           className="absolute w-14 h-14 border border-red-600/30 rounded-xl"
           style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
+            top: shape.top,
+            left: shape.left,
+            rotateX,
+            rotateY,
           }}
           animate={{
             y: [0, -25, 0],
@@ -78,14 +112,14 @@ export default function AdminLogin() {
             opacity: [0.4, 0.9, 0.4],
           }}
           transition={{
-            duration: 8 + Math.random() * 4,
+            duration: shape.duration,
             repeat: Infinity,
             ease: "easeInOut",
           }}
         />
       ))}
 
-      {/* 🔹 Compact Glassmorphism Form */}
+      {/* Compact Glassmorphism Form */}
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
@@ -103,13 +137,15 @@ export default function AdminLogin() {
         <form onSubmit={handleLogin} className="space-y-3">
           {/* Email */}
           <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1">
+            <label htmlFor="admin-email" className="block text-xs font-semibold text-gray-300 mb-1">
               Email
             </label>
             <div className="relative">
               <Mail className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
               <input
+                id="admin-email"
                 type="email"
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -121,18 +157,20 @@ export default function AdminLogin() {
 
           {/* Password */}
           <div>
-            <label className="block text-xs font-semibold text-gray-300 mb-1">
+            <label htmlFor="admin-password" className="block text-xs font-semibold text-gray-300 mb-1">
               Password
             </label>
             <div className="relative">
               <Lock className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
               <input
+                id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="w-full pl-8 pr-2 py-1.5 bg-white/10 text-white placeholder-gray-400 border border-gray-600 rounded-md focus:ring-1 focus:ring-[#f66a13] text-xs"
-                placeholder="••••••••"
+                placeholder="********"
               />
             </div>
           </div>
@@ -149,7 +187,7 @@ export default function AdminLogin() {
           </motion.button>
 
           <p className="text-center text-[10px] text-gray-400 mt-2">
-            Don’t have an account?{" "}
+            Don&rsquo;t have an account?{" "}
             <Link to="/admin-signup" className="text-[#F8833A] hover:text-[#F66A13] font-medium">
               Sign Up
             </Link>

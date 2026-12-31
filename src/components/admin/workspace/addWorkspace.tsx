@@ -1,4 +1,5 @@
 import { apiBaseUrl } from "../../../lib/apiBase";
+import { LOCATIONS, DEFAULT_LOCATION_ID } from "../../../lib/locations";
 import { useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -14,6 +15,7 @@ export default function AddWorkspace() {
     price: "",
     discount: "",
     pricing_type: "per_day",
+    location: DEFAULT_LOCATION_ID as string,
     cta_text: "Book Now",
     cta_url: "#",
   });
@@ -64,6 +66,7 @@ export default function AddWorkspace() {
       data.append("price", formData.price);
       data.append("discount", formData.discount || "0");
       data.append("pricing_type", formData.pricing_type);
+      data.append("location", formData.location);
       data.append("cta_text", formData.cta_text);
       data.append("cta_url", formData.cta_url);
 
@@ -181,6 +184,27 @@ export default function AddWorkspace() {
               onChange={handleChange}
               className="w-full px-4 py-2 border rounded-lg"
             />
+          </div>
+
+          {/* Location */}
+          <div>
+            <label htmlFor="workspace-location" className="block font-semibold mb-2">
+              Location
+            </label>
+            <select
+              id="workspace-location"
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+              required
+              className="w-full px-4 py-2 border rounded-lg"
+            >
+              {LOCATIONS.map((location) => (
+                <option key={location.id} value={location.id}>
+                  {location.name} &ndash; {location.shortAddress}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Pricing Type */}

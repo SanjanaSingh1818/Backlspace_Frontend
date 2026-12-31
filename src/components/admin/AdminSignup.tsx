@@ -5,6 +5,13 @@ import { Lock, Mail } from "lucide-react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 
+// Fixed positions - randomising these inside render made the shapes jump
+// around on every keystroke.
+const SHAPES = Array.from({ length: 10 }, (_, i) => ({
+  top: `${(i * 37) % 95}%`,
+  left: `${(i * 53) % 95}%`,
+}));
+
 export default function AdminSignup() {
   const [email, setEmail] = useState("");
   const [secretKey, setSecretKey] = useState("");
@@ -78,14 +85,16 @@ export default function AdminSignup() {
       />
 
       {/* 🔹 Floating geometric shapes with parallax motion */}
-      {[...Array(10)].map((_, i) => (
+      {SHAPES.map((shape, i) => (
         <motion.div
           key={i}
-          style={{ rotateX, rotateY }}
+          aria-hidden="true"
           className="absolute w-14 h-14 border border-red-600/30 rounded-xl"
           style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
+            top: shape.top,
+            left: shape.left,
+            rotateX,
+            rotateY,
           }}
           animate={{
             y: [0, -25, 0],
