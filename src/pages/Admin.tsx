@@ -1,4 +1,5 @@
 import { apiBaseUrl } from "../lib/apiBase";
+import { clearAdminToken, getAdminToken } from "../lib/adminAuth";
 import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AdminLogin from "../components/admin/AdminLogin";
@@ -11,12 +12,12 @@ export default function Admin() {
   // mounted across that navigation. Seeding the state from the stored token
   // means a fresh login no longer lands back on the login screen.
   const [authState, setAuthState] = useState<AuthState>(() =>
-    localStorage.getItem("adminToken") ? "checking" : "anonymous"
+    getAdminToken() ? "checking" : "anonymous"
   );
   const { pathname } = useLocation();
 
   const verifySession = useCallback(async (signal: AbortSignal) => {
-    const token = localStorage.getItem("adminToken");
+    const token = getAdminToken();
 
     if (!token) {
       setAuthState("anonymous");
@@ -31,7 +32,7 @@ export default function Admin() {
 
       if (!res.ok) {
         // The token is stale - clear it so the next attempt starts clean.
-        localStorage.removeItem("adminToken");
+        clearAdminToken();
         setAuthState("anonymous");
         return;
       }
@@ -40,14 +41,14 @@ export default function Admin() {
       if (data?.isAuthenticated) {
         setAuthState("authenticated");
       } else {
-        localStorage.removeItem("adminToken");
+        clearAdminToken();
         setAuthState("anonymous");
       }
     } catch (error) {
       if ((error as Error)?.name === "AbortError") return;
       // Network hiccup: keep the admin signed in locally rather than bouncing
       // them to the login form with a valid token in hand.
-      setAuthState(localStorage.getItem("adminToken") ? "authenticated" : "anonymous");
+      setAuthState(getAdminToken() ? "authenticated" : "anonymous");
     }
   }, []);
 
@@ -62,8 +63,8 @@ export default function Admin() {
   const handleLoginSuccess = useCallback(() => setAuthState("authenticated"), []);
 
   const handleLogout = useCallback(() => {
-    const token = localStorage.getItem("adminToken");
-    localStorage.removeItem("adminToken");
+    const token = getAdminToken();
+    clearAdminToken();
     setAuthState("anonymous");
 
     // Revoke the server session in the background; local logout stays immediate.

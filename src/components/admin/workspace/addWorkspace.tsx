@@ -1,4 +1,5 @@
 import { apiBaseUrl } from "../../../lib/apiBase";
+import { getAdminToken } from "../../../lib/adminAuth";
 import { LOCATIONS, DEFAULT_LOCATION_ID } from "../../../lib/locations";
 import { useState } from "react";
 import axios from "axios";
@@ -71,7 +72,7 @@ export default function AddWorkspace() {
       data.append("cta_url", formData.cta_url);
 
       // ✅ VERY IMPORTANT FIX
-      const token = localStorage.getItem("adminToken");
+      const token = getAdminToken();
 
       const response = await axios.post(
         `${apiBaseUrl}/api/workspaces`,

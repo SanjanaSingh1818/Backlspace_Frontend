@@ -1,4 +1,5 @@
 import { apiBaseUrl } from "../../../lib/apiBase";
+import { authHeader } from "../../../lib/adminAuth";
 import { LOCATIONS, DEFAULT_LOCATION_ID, normalizeLocation } from "../../../lib/locations";
 import { cloudinaryUrl } from "../../../lib/cloudinaryImage";
 import { useState, useEffect, useRef } from "react";
@@ -116,7 +117,7 @@ export default function EditWorkspace() {
         {
           headers: {
             "Content-Type": "multipart/form-data",
-            Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+            ...authHeader(),
           },
         }
       );

@@ -1,4 +1,5 @@
 import { apiBaseUrl } from "../../lib/apiBase";
+import { authHeader, getAdminToken } from "../../lib/adminAuth";
 import { LOCATIONS, locationName, normalizeLocation, type LocationId } from "../../lib/locations";
 import { cloudinaryUrl } from "../../lib/cloudinaryImage";
 import { useState, useEffect, useMemo } from "react";
@@ -85,7 +86,7 @@ async function fetchWorkspaces() {
 
   async function fetchContacts() {
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = getAdminToken();
       if (!token) {
         setContacts([]);
         return;
@@ -102,7 +103,7 @@ async function fetchWorkspaces() {
  async function handleDeleteWorkspace(id: string) {
   if (!confirm("Are you sure you want to delete this workspace?")) return;
 
-  const token = localStorage.getItem("adminToken");
+  const token = getAdminToken();
   if (!token) {
     alert("Session expired. Please login again.");
     navigate("/admin-signup");
@@ -133,7 +134,7 @@ async function fetchWorkspaces() {
     if (!workspace._id) return;
     setLoading(true);
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = getAdminToken();
       if (!token) throw new Error("Admin session is missing. Please log in again.");
       await axios.put(
         `${apiBaseUrl}/api/workspaces/${workspace._id}`,
@@ -383,7 +384,7 @@ async function fetchWorkspaces() {
                 { status: newStatus, remark: contact.remark || "" },
                 {
                   headers: {
-                    Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+                    ...authHeader(),
                   },
                 }
               );
@@ -436,7 +437,7 @@ async function fetchWorkspaces() {
                 { status: contact.status, remark: newRemark },
                 {
                   headers: {
-                    Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+                    ...authHeader(),
                   },
                 }
               );
