@@ -180,7 +180,7 @@ export default function Gallery({ headingAs: Heading = "h2" }: { headingAs?: "h1
               <div className="text-center mt-4">
                 <p className="text-white text-xl font-semibold">{selectedImage.caption}</p>
                 <p className="text-[#F66A13]">
-                  {selectedImage.office === "noida" ? "B.K. Tower, Sector 63, Noida" : "Barakhamba Road, Connaught Place, New Delhi"}
+                  {selectedImage.office === "noida" ? "B.K. Tower, Sector 63, Noida" : "906 & 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place, New Delhi - 110001."}
                 </p>
               </div>
             </motion.div>

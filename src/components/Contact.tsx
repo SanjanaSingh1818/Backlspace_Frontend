@@ -116,15 +116,14 @@ export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1
     </div>
 
     <a
-      href="https://maps.app.goo.gl/r1cgiKKh1nTPVLuE8"
+      href="https://www.google.com/maps/search/?api=1&query=906%20%26%20907%2C%20Akashdeep%20Building%2C%2026A%2C%20Barakhamba%20Road%2C%20Connaught%20Place%2C%20New%20Delhi%20-%20110001"
       target="_blank"
       rel="noopener noreferrer"
       className="text-gray-600 hover:text-[#F66A13] transition-colors"
     >
       <p className="font-semibold text-gray-900">Delhi</p>
       <p>
-      Barakhamba
-        Road, Connaught Place, New Delhi 110001
+      906 &amp; 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place, New Delhi - 110001.
       </p>
     </a>
   </div>

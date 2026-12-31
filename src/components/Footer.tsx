@@ -133,7 +133,7 @@ export default function Footer() {
       <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
 
       <a
-        href="https://maps.app.goo.gl/r1cgiKKh1nTPVLuE8"
+        href="https://www.google.com/maps/search/?api=1&query=906%20%26%20907%2C%20Akashdeep%20Building%2C%2026A%2C%20Barakhamba%20Road%2C%20Connaught%20Place%2C%20New%20Delhi%20-%20110001"
         target="_blank"
         rel="noopener noreferrer"
         className="hover:text-[#F66A13] transition-colors"
@@ -142,11 +142,7 @@ export default function Footer() {
 
         <span className="block mt-1">
           
-          Barakhamba Road,
-          <br />
-          Connaught Place,
-          <br />
-          New Delhi 110001
+          906 & 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place, <br />New Delhi - 110001.
         </span>
       </a>
     </li>

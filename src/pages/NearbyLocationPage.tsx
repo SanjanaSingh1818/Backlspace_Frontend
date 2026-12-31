@@ -17,7 +17,7 @@ const branches = {
   },
   delhi: {
     name: "Connaught Place, New Delhi",
-    address: "906 & 907, Gopaldas Bhawan, 28 Barakhamba Road, Connaught Place, New Delhi 110001",
+    address: "906 & 907, Akashdeep Building, 26A, Barakhamba Road, Connaught Place, New Delhi - 110001.",
   },
 };
 
