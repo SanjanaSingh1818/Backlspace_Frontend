@@ -17,6 +17,21 @@ type CacheEntry<T> = { savedAt: number; data: T[] };
 let memoryCache: CacheEntry<unknown> | null = null;
 let inFlight: Promise<unknown[]> | null = null;
 
+/** Rejects when the caller's own signal aborts, so one unmounting component
+ *  cannot cancel the shared request that other components are waiting on. */
+function abortion(signal?: AbortSignal): Promise<never> | null {
+  if (!signal) return null;
+  if (signal.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+
+  return new Promise((_resolve, reject) => {
+    signal.addEventListener(
+      "abort",
+      () => reject(new DOMException("Aborted", "AbortError")),
+      { once: true }
+    );
+  });
+}
+
 const workspacesUrl = () =>
   import.meta.env.DEV ? "/api/workspaces" : `${PRODUCTION_API}/api/workspaces`;
 
@@ -54,8 +69,9 @@ export function getCachedWorkspaces<T>(): T[] | null {
   return null;
 }
 
-async function requestWorkspaces<T>(signal?: AbortSignal): Promise<T[]> {
-  const { data } = await axios.get<T[] | { workspaces?: T[] }>(workspacesUrl(), { signal });
+async function requestWorkspaces<T>(): Promise<T[]> {
+  // Deliberately not tied to any caller's AbortSignal - this promise is shared.
+  const { data } = await axios.get<T[] | { workspaces?: T[] }>(workspacesUrl());
   const list = Array.isArray(data) ? data : data?.workspaces ?? [];
 
   const entry: CacheEntry<T> = { savedAt: Date.now(), data: list };
@@ -75,14 +91,19 @@ export async function getPublicWorkspaces<T>(signal?: AbortSignal): Promise<T[]>
   // Collapse concurrent callers (Home and WorkspacePage can both mount) into
   // one request.
   if (!inFlight) {
-    inFlight = requestWorkspaces<T>(signal).finally(() => {
+    inFlight = requestWorkspaces<T>().finally(() => {
       inFlight = null;
     }) as Promise<unknown[]>;
   }
 
+  const shared = inFlight;
+  const aborted = abortion(signal);
+
   try {
-    return (await inFlight) as T[];
+    const result = aborted ? await Promise.race([shared, aborted]) : await shared;
+    return result as T[];
   } catch (error) {
+    if ((error as Error)?.name === "AbortError") throw error;
     // Serve a stale copy rather than an empty grid if the API is unreachable.
     if (cached) return cached.data as T[];
     throw error;
