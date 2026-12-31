@@ -70,7 +70,7 @@ const galleryImages = [
   })),
 ];
 
-export default function Gallery() {
+export default function Gallery({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) {
   const [activeOffice, setActiveOffice] = useState<Office>("noida");
   const [selectedImage, setSelectedImage] = useState<(typeof galleryImages)[number] | null>(null);
   const filteredImages = galleryImages.filter((image) => image.office === activeOffice);
@@ -85,9 +85,9 @@ export default function Gallery() {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <Heading className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             See Our <span className="text-[#F66A13]">Work Places</span>
-          </h2>
+          </Heading>
           <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6" />
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Take a virtual tour of our workspaces and amenities.
@@ -120,7 +120,7 @@ export default function Gallery() {
           ))}
         </div>
 
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <motion.div layout className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <AnimatePresence mode="popLayout">
             {filteredImages.map((image, index) => (
               <motion.div

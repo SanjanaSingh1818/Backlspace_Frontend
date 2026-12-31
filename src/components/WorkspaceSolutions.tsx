@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import axios from "axios";
+import { getPublicWorkspaces } from "../lib/publicWorkspaces";
 import WorkspaceCard from "./WorkspaceCard";
 
 interface Workspace {
@@ -34,10 +34,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
 
   const fetchWorkspaces = async () => {
     try {
-      const response = await axios.get("https://backspace-backend-1.onrender.com/api/workspaces");
-      const data = Array.isArray(response.data)
-        ? response.data
-        : response.data.workspaces || [];
+      const data = await getPublicWorkspaces<Workspace>();
       setWorkspaces(data);
     } catch (error) {
       console.error("❌ Error fetching workspaces:", error);
@@ -140,7 +137,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
 
         {/* Cards */}
         {loading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid max-sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
@@ -157,7 +154,7 @@ export default function WorkspaceSolutions({ onCtaClick }: WorkspaceSolutionsPro
               hidden: {},
               visible: { transition: { staggerChildren: 0.15 } },
             }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-10"
+            className="grid max-sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-10"
           >
             {workspaces.map((workspace, i) => (
               <motion.div

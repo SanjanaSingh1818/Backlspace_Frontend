@@ -1,3 +1,4 @@
+import { apiBaseUrl } from "../../lib/apiBase";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { LogOut, Plus, Edit, Trash2, Save, X } from "lucide-react";
@@ -39,7 +40,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
 async function fetchWorkspaces() {
   try {
     const res = await axios.get(
-      "https://backspace-backend-1.onrender.com/api/workspaces"
+      `${apiBaseUrl}/api/workspaces`
     );
     setWorkspaces(res.data);
   } catch (error) {
@@ -57,7 +58,14 @@ async function fetchWorkspaces() {
 
   async function fetchContacts() {
     try {
-      const res = await axios.get("https://backspace-backend-1.onrender.com/api/contact"); // ✅ Corrected endpoint
+      const token = localStorage.getItem("adminToken");
+      if (!token) {
+        setContacts([]);
+        return;
+      }
+      const res = await axios.get(`${apiBaseUrl}/api/contact`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }); // ✅ Corrected endpoint
       setContacts(res.data);
     } catch (error) {
       console.error("Error fetching contacts:", error);
@@ -76,7 +84,7 @@ async function fetchWorkspaces() {
 
   try {
     const res = await axios.delete(
-      `https://backspace-backend-1.onrender.com/api/workspaces/${id}`,
+      `${apiBaseUrl}/api/workspaces/${id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -98,7 +106,13 @@ async function fetchWorkspaces() {
     if (!workspace._id) return;
     setLoading(true);
     try {
-      await axios.put(`https://backspace-backend-1.onrender.com/api/workspaces/${workspace._id}`, workspace);
+      const token = localStorage.getItem("adminToken");
+      if (!token) throw new Error("Admin session is missing. Please log in again.");
+      await axios.put(
+        `${apiBaseUrl}/api/workspaces/${workspace._id}`,
+        workspace,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
       setEditingWorkspace(null);
       fetchWorkspaces();
     } catch (error) {
@@ -108,16 +122,10 @@ async function fetchWorkspaces() {
     }
   }
 
-  const handleLogout = async () => {
-  await axios.post(
-    "https://backspace-backend-1.onrender.com/api/admin/logout",
-    {},
-    { withCredentials: true }
-  );
-
-  navigate("/admin-signup");
-  if (onLogout) onLogout();
-};
+  const handleLogout = () => {
+    onLogout();
+    navigate("/admin");
+  };
 
 
   return (
@@ -276,8 +284,13 @@ async function fetchWorkspaces() {
             const newStatus = e.target.value;
             try {
               const res = await axios.put(
-                `https://backspace-backend-1.onrender.com/api/contact/${contact._id}`,
-                { status: newStatus, remark: contact.remark || "" } // ✅ Send both
+                `${apiBaseUrl}/api/contact/${contact._id}`,
+                { status: newStatus, remark: contact.remark || "" },
+                {
+                  headers: {
+                    Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+                  },
+                }
               );
               if (res.data.success) {
                 setContacts((prev) =>
@@ -324,8 +337,13 @@ async function fetchWorkspaces() {
             const newRemark = e.target.value;
             try {
               const res = await axios.put(
-                `https://backspace-backend-1.onrender.com/api/contact/${contact._id}`,
-                { status: contact.status, remark: newRemark } // ✅ Send both
+                `${apiBaseUrl}/api/contact/${contact._id}`,
+                { status: contact.status, remark: newRemark },
+                {
+                  headers: {
+                    Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+                  },
+                }
               );
               if (!res.data.success) {
                 alert("Failed to update remark");

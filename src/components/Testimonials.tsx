@@ -36,7 +36,7 @@ const testimonials = [
   },
 ];
 
-export default function Testimonials() {
+export default function Testimonials({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) {
   return (
     <section
       id="testimonials"
@@ -49,9 +49,9 @@ export default function Testimonials() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <Heading className="text-4xl md:text-5xl font-bold text-white mb-4">
             What Our <br /> Members Say
-          </h2>
+          </Heading>
 
           <p className="text-gray-400 max-w-md mb-6">
             Hear directly from professionals who use Backspace every day for
@@ -68,7 +68,7 @@ export default function Testimonials() {
           </a>
         </motion.div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {testimonials.map((testimonial, index) => (
             <motion.article
               key={testimonial.name}
@@ -76,17 +76,17 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`bg-[#111] rounded-xl p-6 shadow-lg border ${
+              className={`bg-[#111] rounded-xl p-3 sm:p-6 shadow-lg border ${
                 index === 1 ? "border-[#f77728]" : "border-gray-800"
               }`}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 max-sm:flex-col max-sm:gap-1">
                 <Quote className="text-[#f77728] w-5 h-5 shrink-0" />
-                <p className="text-sm leading-6 text-gray-300">
+                <p className="text-[13px] leading-5 sm:text-sm sm:leading-6 text-gray-300">
                   {testimonial.content}
                 </p>
               </div>
-              <div className="mt-4 flex items-center gap-3">
+              <div className="mt-4 flex items-center gap-3 max-sm:flex-col max-sm:items-start max-sm:gap-2">
                 <div className="w-10 h-10 shrink-0 rounded-full bg-[#f77728] text-black flex items-center justify-center font-bold">
                   {testimonial.name.charAt(0).toUpperCase()}
                 </div>
@@ -99,7 +99,7 @@ export default function Testimonials() {
                   >
                     {testimonial.name}
                   </a>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                  <p className="mt-1 flex items-center gap-1 max-sm:flex-wrap text-xs text-gray-400">
                     <span>Google review · {testimonial.date}</span>
                     <Star
                       className="w-3 h-3 fill-[#f77728] text-[#f77728]"

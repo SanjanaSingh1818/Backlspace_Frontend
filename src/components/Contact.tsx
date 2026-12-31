@@ -1,9 +1,11 @@
+import { apiBaseUrl } from "../lib/apiBase";
+import { noidaWorkspaceHours } from "../lib/pageSeo.mjs";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import axios from 'axios';
 
-export default function Contact() {
+export default function Contact({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -22,7 +24,7 @@ export default function Contact() {
     setSuccess(false);
 
     try {
-      const res = await axios.post('https://backspace-backend-1.onrender.com/api/contact', formData);
+      const res = await axios.post(`${apiBaseUrl}/api/contact`, formData);
       if (res.status === 201 || res.status === 200) {
         setSuccess(true);
         setFormData({
@@ -61,9 +63,9 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <Heading className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Get in <span className="text-[#F66A13]">Touch</span>
-          </h2>
+          </Heading>
           <div className="w-24 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-6"></div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
@@ -101,6 +103,8 @@ export default function Contact() {
       <p>
        B.K. Tower,
         H-65, Sector-63, Noida, Uttar Pradesh 201301
+        <br />
+        {noidaWorkspaceHours}
       </p>
     </a>
   </div>

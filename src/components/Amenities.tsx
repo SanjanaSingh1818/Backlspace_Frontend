@@ -30,7 +30,7 @@ const amenities = [
   { icon: Clock, title: "24/7 Access", description: "Work anytime" },
 ];
 
-export default function Amenities() {
+export default function Amenities({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
@@ -88,9 +88,9 @@ export default function Amenities() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <Heading className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             World-Class <span className="text-[#F66A13]">Amenities</span>
-          </h2>
+          </Heading>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
@@ -111,7 +111,7 @@ export default function Amenities() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.08 } },
           }}
-          className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 relative z-10"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-8 relative z-10"
         >
           {amenities.map((amenity, index) => (
             <motion.div
@@ -128,7 +128,7 @@ export default function Amenities() {
                 rotate: [-2, 2, -2],
                 transition: { duration: 0.4, yoyo: Infinity },
               }}
-              className="group bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-gray-100 hover:border-red-300 hover:shadow-2xl transition-all duration-500"
+              className="group bg-white/70 backdrop-blur-md p-3 sm:p-6 rounded-2xl border border-gray-100 hover:border-red-300 hover:shadow-2xl transition-all duration-500"
             >
               <div className="flex flex-col items-center text-center space-y-3">
                 <motion.div
@@ -138,7 +138,7 @@ export default function Amenities() {
                 >
                   <amenity.icon className="w-7 h-7 text-white" />
                 </motion.div>
-                <h3 className="font-bold text-gray-900 text-lg">{amenity.title}</h3>
+                <h3 className="font-bold text-gray-900 text-sm sm:text-lg">{amenity.title}</h3>
                 <p className="text-sm text-gray-600">{amenity.description}</p>
               </div>
             </motion.div>

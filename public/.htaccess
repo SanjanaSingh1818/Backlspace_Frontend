@@ -1,0 +1,21 @@
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Route React admin URLs through the app entry point.
+  # Redirect www before serving generated pages.
+  RewriteCond %{HTTP_HOST} ^www[.]backspacecoworking[.]com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://backspacecoworking.com%{REQUEST_URI} [R=301,L]
+  # Route React admin URLs through the app entry point.
+  RewriteRule ^(admin|admin/dashboard|admin-signup|add-workspace|edit-workspace/[^/]+)/?$ index.html [END]
+
+
+  # Serve generated HTML for the extensionless canonical URLs.
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(about|amenities|contact|gallery|testimonials|workspaces|coworking-space-near-[a-z0-9-]+)$ $1/index.html [END]
+</IfModule>

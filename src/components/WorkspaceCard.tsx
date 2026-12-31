@@ -22,10 +22,11 @@ export default function WorkspaceCard({
   workspace,
   onCtaClick,
 }: WorkspaceCardProps) {
-  const discountedPrice =
-    workspace.discount && workspace.discount > 0
-      ? workspace.price - (workspace.price * workspace.discount) / 100
-      : workspace.price;
+  const discount = workspace.discount ?? 0;
+  const hasDiscount = discount > 0;
+  const discountedPrice = hasDiscount
+    ? workspace.price - (workspace.price * discount) / 100
+    : workspace.price;
 
   // ✅ Pricing label mapping
   const pricingLabelMap: Record<Workspace["pricing_type"], string> = {
@@ -46,14 +47,14 @@ export default function WorkspaceCard({
       className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
     >
       {/* Discount Badge */}
-      {workspace.discount && workspace.discount > 0 && (
-        <div className="absolute top-4 right-4 z-10 bg-gradient-to-r from-black/80 to-[#F66A13] text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
-          {workspace.discount}% OFF
+      {hasDiscount && (
+        <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 bg-gradient-to-r from-black/80 to-[#F66A13] text-white px-2 py-1 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg">
+          {discount}% OFF
         </div>
       )}
 
       {/* Image Section */}
-      <div className="relative h-64 overflow-hidden rounded-t-2xl bg-gray-100 group">
+      <div className="relative h-28 sm:h-64 overflow-hidden rounded-t-2xl bg-gray-100 group">
         <img
           src={workspace.image_url}
           alt={workspace.title}
@@ -63,9 +64,9 @@ export default function WorkspaceCard({
       </div>
 
       {/* Content */}
-      <div className="p-6">
+      <div className="p-3 sm:p-6">
         {/* Title */}
-        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#F66A13] transition-colors">
+        <h3 className="text-sm sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-[#F66A13] transition-colors">
           {workspace.title}
         </h3>
 
@@ -78,13 +79,13 @@ export default function WorkspaceCard({
         <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-100">
           <div>
             <p className="text-sm text-gray-500">Starting from</p>
-            <div className="flex items-baseline gap-2">
-              {workspace.discount && workspace.discount > 0 && (
+            <div className="flex items-baseline gap-2 max-sm:flex-wrap max-sm:gap-x-1 max-sm:gap-y-0">
+              {hasDiscount && (
                 <span className="text-sm text-gray-400 line-through">
                   ₹{workspace.price.toLocaleString()}
                 </span>
               )}
-              <span className="text-2xl font-bold text-gray-900">
+              <span className="text-lg sm:text-2xl font-bold text-gray-900">
                 ₹{discountedPrice.toLocaleString()}
               </span>
               <span className="text-sm text-gray-500">{pricingLabel}</span>
@@ -98,10 +99,10 @@ export default function WorkspaceCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onCtaClick}
-          className="w-full block bg-gradient-to-r from-black/80 to-[#F66A13] hover:from-[#F66A13] hover:to-[#EC6009] text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-xl"
+          className="w-full block bg-gradient-to-r from-black/80 to-[#F66A13] hover:from-[#F66A13] hover:to-[#EC6009] text-white font-semibold min-h-11 py-3 px-2 text-xs sm:min-h-0 sm:px-6 sm:text-base rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-xl"
         >
           {workspace.cta_text || "Learn More"}
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
         </a>
       </div>
 

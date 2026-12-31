@@ -1,3 +1,4 @@
+import { apiBaseUrl } from "../../../lib/apiBase";
 import { useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -70,7 +71,7 @@ export default function AddWorkspace() {
       const token = localStorage.getItem("adminToken");
 
       const response = await axios.post(
-        "https://backspace-backend-1.onrender.com/api/workspaces",
+        `${apiBaseUrl}/api/workspaces`,
         data,
         {
           headers: {

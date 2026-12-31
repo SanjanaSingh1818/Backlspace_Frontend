@@ -1,0 +1,37 @@
+{
+  "/": {
+    "title": "Coworking & Managed Offices in Noida | Backspace",
+    "description": "Backspace Coworking offers managed offices, private cabins, dedicated desks, hot desks, meeting rooms and day passes in Noida Sector 63.",
+    "type": "WebPage"
+  },
+  "/about": {
+    "title": "About Backspace Coworking in Noida",
+    "description": "Learn about Backspace Coworking in Noida Sector 63, our mission, coworking community, premium workspace facilities and professional work environment.",
+    "type": "AboutPage"
+  },
+  "/gallery": {
+    "title": "Coworking Space Gallery in Noida | Backspace Coworking",
+    "description": "See Backspace Coworking in Noida Sector 63, including private cabins, shared desks, meeting rooms, conference rooms and lounge areas.",
+    "type": "CollectionPage"
+  },
+  "/testimonials": {
+    "title": "Client Testimonials | Backspace Coworking Noida Sector 63",
+    "description": "Read genuine reviews and testimonials from entrepreneurs, startups, freelancers and businesses who work at Backspace Coworking in Noida Sector 63.",
+    "type": "WebPage"
+  },
+  "/contact": {
+    "title": "Contact Backspace Coworking | Noida Sector 63",
+    "description": "Contact Backspace Coworking in Noida Sector 63 to book a workspace, private cabin, meeting room, managed office or schedule a site visit.",
+    "type": "ContactPage"
+  },
+  "/workspaces": {
+    "title": "Coworking Workspaces in Noida Sector 63 | Backspace",
+    "description": "Explore coworking in Noida Sector 63 with Backspace. Compare hot desks, dedicated desks, private cabins, meeting rooms and managed offices.",
+    "type": "CollectionPage"
+  },
+  "/amenities": {
+    "title": "Coworking Amenities in Noida Sector 63 | Backspace Coworking",
+    "description": "Explore Backspace Coworking amenities in Noida Sector 63, including high-speed Wi-Fi, meeting rooms, calling booths and lounge areas.",
+    "type": "WebPage"
+  }
+}

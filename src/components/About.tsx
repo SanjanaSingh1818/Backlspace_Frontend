@@ -30,7 +30,7 @@ const features = [
   },
 ];
 
-export default function About() {
+export default function About({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -88,9 +88,9 @@ export default function About() {
       transition={{ duration: 0.6 }}
       className="text-center mb-14 sm:mb-20"
     >
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-3">
+      <Heading className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-3">
         About <span className="text-[#F66A13]">Backspace</span>
-      </h2>
+      </Heading>
       <div className="w-20 h-1 bg-gradient-to-r from-black/80 to-[#F66A13] mx-auto mb-4" />
       <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
         More than just a workspace — we're a community of innovators and creators.
@@ -156,20 +156,20 @@ export default function About() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
+      className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-4"
     >
       {features.map((feature) => (
         <motion.div
           key={feature.title}
           variants={cardVariants}
           whileHover={{ y: -6, scale: 1.04 }}
-          className="bg-white rounded-xl p-6 text-center shadow-md hover:shadow-xl transition"
+          className="bg-white rounded-xl p-3 sm:p-6 text-center shadow-md hover:shadow-xl transition"
         >
           <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-black to-[#F66A13] rounded-full">
             <feature.icon className="w-7 h-7 text-white" />
           </div>
 
-          <h4 className="font-bold text-lg mb-1">
+          <h4 className="font-bold text-sm sm:text-lg mb-1">
             {feature.title}
           </h4>
           <p className="text-sm text-gray-600">

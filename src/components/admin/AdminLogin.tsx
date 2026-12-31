@@ -1,3 +1,4 @@
+import { apiBaseUrl } from "../../lib/apiBase";
 import { useState, useEffect } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Lock, Mail } from "lucide-react";
@@ -32,7 +33,7 @@ export default function AdminLogin() {
     setError("");
 
     try {
-      const res = await axios.post("https://backspace-backend-1.onrender.com/api/admin/login", {
+      const res = await axios.post(`${apiBaseUrl}/api/admin/login`, {
         email,
         password,
       });

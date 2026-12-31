@@ -1,24 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
+import { getPublicWorkspaces, isNoidaWorkspace } from "../lib/publicWorkspaces";
 import { MapPin, Search } from "lucide-react";
-import WorkspaceCard from "../components/WorkspaceCard";
-import { Helmet } from "react-helmet-async";
-
-interface Workspace {
-  _id: string;
-  title: string;
-  description: string;
-  image_url: string;
-  price: number;
-  discount?: number;
-  location?: string;
-  cta_text?: string;
-}
+import WorkspaceGrid, { type ListedWorkspace } from "../components/WorkspaceGrid";
 
 export default function WorkspacesPage() {
-  const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
-  const [filtered, setFiltered] = useState<Workspace[]>([]);
+  const [workspaces, setWorkspaces] = useState<ListedWorkspace[]>([]);
+  const [filtered, setFiltered] = useState<ListedWorkspace[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -30,13 +18,7 @@ export default function WorkspacesPage() {
     try {
       setLoading(true);
 
-      const res = await axios.get(
-        "https://backspace-backend-1.onrender.com/api/workspaces"
-      );
-
-      const data = Array.isArray(res.data)
-        ? res.data
-        : res.data.workspaces || [];
+      const data = await getPublicWorkspaces<ListedWorkspace>();
 
       setWorkspaces(data);
     } catch (err) {
@@ -53,21 +35,13 @@ export default function WorkspacesPage() {
     const noidaWorkspaces = workspaces.filter((workspace) => {
       const location = workspace.location?.toLowerCase() || "";
 
-      // Show Noida workspaces.
-      // Workspaces without a location are also shown.
-      const belongsToNoida =
-        !location ||
-        location.includes("noida") ||
-        location.includes("sector 63") ||
-        location.includes("sector-63");
-
       const matchesSearch =
         !lowerSearch ||
         workspace.title?.toLowerCase().includes(lowerSearch) ||
         workspace.description?.toLowerCase().includes(lowerSearch) ||
         location.includes(lowerSearch);
 
-      return belongsToNoida && matchesSearch;
+      return isNoidaWorkspace(workspace) && matchesSearch;
     });
 
     setFiltered(noidaWorkspaces);
@@ -75,45 +49,6 @@ export default function WorkspacesPage() {
 
   return (
     <>
-      <Helmet>
-        <title>
-          Coworking Workspaces in Noida Sector 63 | Backspace Coworking
-        </title>
-
-        <meta
-          name="description"
-          content="Explore flexible coworking workspaces in Noida Sector 63, including managed offices, private cabins, dedicated desks, hot desks and team workspaces at Backspace Coworking."
-        />
-
-        <meta
-          name="robots"
-          content="index, follow, max-image-preview:large"
-        />
-
-        <link
-          rel="canonical"
-          href="https://www.backspacecoworking.com/workspaces"
-        />
-
-        <meta
-          property="og:title"
-          content="Coworking Workspaces in Noida Sector 63"
-        />
-
-        <meta
-          property="og:description"
-          content="Discover managed offices, private cabins, dedicated desks and flexible coworking spaces at Backspace Coworking in Noida Sector 63."
-        />
-
-        <meta
-          property="og:url"
-          content="https://www.backspacecoworking.com/workspaces"
-        />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:site_name" content="Backspace Coworking" />
-      </Helmet>
 
       <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100 pb-24 pt-32">
         {/* Background Geometry */}
@@ -252,41 +187,12 @@ export default function WorkspacesPage() {
 
           {/* Workspaces Grid */}
           {!loading && filtered.length > 0 && (
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: {
-                    staggerChildren: 0.1,
-                  },
-                },
-              }}
-              className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {filtered.map((workspace, i) => (
-                <motion.div
-                  key={workspace._id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: Math.min(i * 0.05, 0.3),
-                  }}
-                >
-                  <WorkspaceCard
-                    workspace={workspace}
-                    onCtaClick={() => {
-                      document
-                        .getElementById("contact")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
+            <WorkspaceGrid
+              workspaces={filtered}
+              onCtaClick={() =>
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+              }
+            />
           )}
 
           {/* No Results */}

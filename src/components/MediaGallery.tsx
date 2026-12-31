@@ -26,7 +26,7 @@ export default function MediaGallery() {
           </p>
         </motion.div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {mediaImages.map((image, index) => (
             <motion.div
               key={image}

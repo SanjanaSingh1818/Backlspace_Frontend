@@ -1,3 +1,4 @@
+import { apiBaseUrl } from "../../../lib/apiBase";
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -31,7 +32,7 @@ export default function EditWorkspace() {
     const fetchWorkspace = async () => {
       try {
         const res = await axios.get(
-          `https://backspace-backend-1.onrender.com/api/workspaces/${id}`
+          `${apiBaseUrl}/api/workspaces/${id}`
         );
 
         setFormData({
@@ -96,9 +97,14 @@ export default function EditWorkspace() {
       }
 
       const res = await axios.put(
-        `https://backspace-backend-1.onrender.com/api/workspaces/${id}`,
+        `${apiBaseUrl}/api/workspaces/${id}`,
         data,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
+          },
+        }
       );
 
       if (res.status === 200) {

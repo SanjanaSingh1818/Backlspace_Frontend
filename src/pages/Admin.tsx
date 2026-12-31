@@ -1,3 +1,4 @@
+import { apiBaseUrl } from "../lib/apiBase";
 import { useState, useEffect } from "react";
 import AdminLogin from "../components/admin/AdminLogin";
 import AdminDashboard from "../components/admin/AdminDashboard";
@@ -7,23 +8,35 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("https://backspace-backend-1.onrender.com/api/admin/me", {
-      credentials: "include",
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+
+    fetch(`${apiBaseUrl}/api/admin/me`, {
+      headers: { Authorization: `Bearer ${token}` },
     })
-      .then((res) => res.json())
-      .then((data) => setIsAuthenticated(data.isAuthenticated))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setIsAuthenticated(Boolean(data?.isAuthenticated)))
       .catch(() => setIsAuthenticated(false))
       .finally(() => setLoading(false));
   }, []);
 
   const handleLoginSuccess = () => setIsAuthenticated(true);
 
-  const handleLogout = async () => {
-    await fetch("https://backspace-backend-1.onrender.com/api/admin/logout", {
-      method: "POST",
-      credentials: "include",
-    });
+  const handleLogout = () => {
+    const token = localStorage.getItem("adminToken");
+    localStorage.removeItem("adminToken");
     setIsAuthenticated(false);
+
+    // Revoke the server session in the background; local logout stays immediate.
+    if (token) {
+      void fetch(`${apiBaseUrl}/api/admin/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch((error) => console.warn("Admin server logout failed:", error));
+    }
   };
 
   if (loading)

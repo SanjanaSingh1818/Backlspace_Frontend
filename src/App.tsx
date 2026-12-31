@@ -1,5 +1,7 @@
 // src/App.tsx
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import SeoHead from "./components/SeoHead";
+import siteSeo from "./data/siteSeo.json";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -13,11 +15,16 @@ import Admin from "./pages/Admin";
 import AdminSignup from "./components/admin/AdminSignup";
 import AddWorkspace from "./components/admin/workspace/addWorkspace";
 import EditWorkspace from "./components/admin/workspace/editWorkspace";
-import AdminDashboard from "./components/admin/AdminDashboard";
 
 export default function App() {
+  const path = useLocation().pathname.replace(/\/+$/, "") || "/";
+  const page = Object.prototype.hasOwnProperty.call(siteSeo, path)
+    ? siteSeo[path as keyof typeof siteSeo]
+    : undefined;
+
   return (
     <div className="min-h-screen flex flex-col">
+      {page && <SeoHead path={path} page={page} />}
       <Navbar />
 
       <main className="flex-1">
@@ -33,7 +40,7 @@ export default function App() {
           <Route path="/admin-signup" element={<AdminSignup />} />
           <Route path="/add-workspace" element={<AddWorkspace />} />
           <Route path="/edit-workspace/:id" element={<EditWorkspace />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/dashboard" element={<Admin />} />
         </Routes>
       </main>
 

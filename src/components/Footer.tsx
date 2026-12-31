@@ -3,11 +3,6 @@ import logo from "../assets/white-logo-bg.png";
 
 
 export default function Footer() {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -52,44 +47,44 @@ export default function Footer() {
             <h4 className="text-lg font-bold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <button
-                  onClick={() => scrollToSection('about')}
+                <a
+                  href="/about"
                   className="text-gray-400 hover:text-[#F66A13] transition-colors"
                 >
                   About Us
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection('workspaces')}
+                <a
+                  href="/workspaces"
                   className="text-gray-400 hover:text-[#F66A13] transition-colors"
                 >
                   Workspace Solutions
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection('amenities')}
+                <a
+                  href="/amenities"
                   className="text-gray-400 hover:text-[#F66A13] transition-colors"
                 >
                   Amenities
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection('gallery')}
+                <a
+                  href="/gallery"
                   className="text-gray-400 hover:text-[#F66A13] transition-colors"
                 >
                   Gallery
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection('testimonials')}
+                <a
+                  href="/testimonials"
                   className="text-gray-400 hover:text-[#F66A13] transition-colors"
                 >
                   Testimonials
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -97,12 +92,12 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold mb-4">Services</h4>
             <ul className="space-y-2 text-gray-400">
-              <li>Managed Office</li>
-              <li>Hot Desk</li>
-              <li>Dedicated Desk</li>
-              <li>Private Cabin</li>
-              <li>Meeting Rooms</li>
-              <li>Conference Rooms</li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Managed Office</a></li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Hot Desk</a></li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Dedicated Desk</a></li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Private Cabin</a></li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Meeting Rooms</a></li>
+              <li><a href="/workspaces" className="hover:text-[#F66A13] transition-colors">Conference Rooms</a></li>
             </ul>
           </div>
 

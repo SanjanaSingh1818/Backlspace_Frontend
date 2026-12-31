@@ -1,0 +1,19 @@
+# Backspace Coworking
+
+> Backspace Coworking offers flexible coworking space and managed offices in Noida Sector 63, including dedicated desks, hot desks, private cabins, meeting rooms, conference rooms, and day passes.
+
+Use the Workspaces page for current listings. Use the Contact page for availability, bookings, and site visits.
+
+## Main pages
+
+- [Home](https://backspacecoworking.com/): Overview of Backspace Coworking and its workspace options.
+- [Workspaces](https://backspacecoworking.com/workspaces): Flexible desks, cabins, meeting rooms, and managed offices.
+- [Amenities](https://backspacecoworking.com/amenities): Workspace facilities and amenities.
+- [Contact](https://backspacecoworking.com/contact): Location details, enquiries, and site visits.
+- [About](https://backspacecoworking.com/about): Background on Backspace Coworking and its community.
+- [Gallery](https://backspacecoworking.com/gallery): Photos of the workspaces and facilities.
+- [Testimonials](https://backspacecoworking.com/testimonials): Feedback from Backspace members and clients.
+
+## Optional
+
+- [XML sitemap](https://backspacecoworking.com/sitemap.xml): Full list of public pages, including location pages.
